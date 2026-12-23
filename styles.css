@@ -528,6 +528,43 @@ pre {
   margin-top: 1rem;
 }
 
+.bitcoin-donation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 246px;
+  align-items: center;
+  gap: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.bitcoin-donation code {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: all;
+  font-size: 1rem;
+}
+
+.bitcoin-donation img {
+  max-width: 100%;
+  height: auto;
+  justify-self: center;
+}
+
+#copy-bitcoin {
+  cursor: pointer;
+  font-family: inherit;
+  background: white;
+}
+
+#copy-bitcoin[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .bitcoin-donation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .packet-tree {
   min-width: 0;
   padding: 1.25rem;

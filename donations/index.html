@@ -38,6 +38,21 @@
         </p>
       </section>
 
+      <section class="section-shell bitcoin-donation" aria-labelledby="bitcoin-title">
+        <div>
+          <h2 id="bitcoin-title">Donate with Bitcoin</h2>
+          <p>Scan the QR code or open your wallet. Choose any amount and verify the address before sending. Use only BTC on the Bitcoin network.</p>
+          <code id="bitcoin-address">bc1qwln2495qyf97tjfx8fuagvkx8tmd0n30lse0h7</code>
+          <div class="hero-actions">
+            <a class="button button-primary" href="bitcoin:bc1qwln2495qyf97tjfx8fuagvkx8tmd0n30lse0h7">Open Bitcoin wallet</a>
+            <button class="button" id="copy-bitcoin" type="button" hidden>Copy address</button>
+          </div>
+          <span id="bitcoin-status" role="status"></span>
+        </div>
+        <img src="/donations/bitcoin.png" width="246" height="246" alt="QR code for the Gainz Bitcoin donation address">
+      </section>
+      <script src="/donations/bitcoin.js" defer></script>
+
       <section class="section-shell" aria-labelledby="funding-title">
         <h2 id="funding-title">What donations support</h2>
         <ul class="plain-list">
