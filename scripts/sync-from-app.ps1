@@ -115,7 +115,20 @@ $htmlFiles = @(
 foreach ($htmlFile in $htmlFiles) {
     Update-WebsiteFile -RelativePath $htmlFile -Updater {
         param($text)
-        Update-VersionText -Text $text
+        $updated = Update-VersionText -Text $text
+        if ($htmlFile -eq "download\index.html") {
+            $updated = $updated -replace 'Gainz-Windows-v[\d.]+\.zip -Algorithm', "Gainz-Windows-v$version.zip -Algorithm"
+            $updated = $updated -replace 'Gainz/blob/v[\d.]+/docs/user-walkthrough.md', "Gainz/blob/v$version/docs/user-walkthrough.md"
+            $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/Gainz/releases/download/)v[^/"]+/(Gainz-(?:Windows|macOS))-v[^"]+?(\.zip(?:\.sha256)?)"', {
+                param($match)
+                "$($match.Groups[1].Value)v$version/$($match.Groups[2].Value)-v$version$($match.Groups[3].Value)`""
+            })
+            $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/Gainz/releases/tag/)v[^"]+"', {
+                param($match)
+                "$($match.Groups[1].Value)v$version`""
+            })
+        }
+        $updated
     }
 }
 
