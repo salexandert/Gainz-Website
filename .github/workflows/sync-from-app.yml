@@ -1,4 +1,4 @@
-name: Sync Website From Gainz App
+name: Sync Website From BasisTrace App
 
 on:
   workflow_dispatch:
@@ -24,10 +24,10 @@ jobs:
         shell: pwsh
         run: .\scripts\test-release-picker.ps1
 
-      - name: Check out Gainz app
+      - name: Check out BasisTrace app
         uses: actions/checkout@v4
         with:
-          repository: salexandert/Gainz
+          repository: salexandert/BasisTrace
           ref: ${{ github.event.client_payload.ref || 'main' }}
           path: _gainz_app
 
@@ -51,12 +51,12 @@ jobs:
         run: |
           $changes = git status --porcelain
           if (-not $changes) {
-            Write-Host "Website already matches Gainz app."
+            Write-Host "Website already matches BasisTrace app."
             exit 0
           }
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md index.html download/index.html sample-packet/index.html assets/screenshots assets/downloads scripts/sync-from-app.ps1
-          git commit -m "Sync website from Gainz app"
+          git commit -m "Sync website from BasisTrace app"
           git push

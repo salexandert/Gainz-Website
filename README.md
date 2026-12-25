@@ -5,7 +5,7 @@
 - [Download the desktop app](https://basistrace.app/download/)
 - [Explore the synthetic sample packet](https://basistrace.app/sample-packet/)
 - [Find a guide](https://basistrace.app/guides/)
-- [Review the desktop source and documentation](https://github.com/salexandert/Gainz)
+- [Review the desktop source and documentation](https://github.com/salexandert/BasisTrace)
 
 ## Privacy
 

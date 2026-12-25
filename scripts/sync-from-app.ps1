@@ -19,7 +19,7 @@ if (-not (Test-Path -LiteralPath $versionPath)) {
 
 $version = (Get-Content -LiteralPath $versionPath -Raw).Trim()
 if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
-    throw "Unexpected Gainz VERSION value: $version"
+    throw "Unexpected BasisTrace VERSION value: $version"
 }
 
 # A preview can illustrate the pilot without replacing the stable release fixture.
@@ -138,12 +138,12 @@ foreach ($htmlFile in $htmlFiles) {
                 param($match)
                 $match.Value -replace '\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', $version
             })
-            $updated = $updated -replace 'Gainz/blob/v[\d.]+/docs/user-walkthrough.md', "Gainz/blob/v$version/docs/user-walkthrough.md"
-            $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/Gainz/releases/download/)v[^/"]+/(Gainz-(?:Windows|macOS))-v[^"]+?(\.zip(?:\.sha256)?)"', {
+            $updated = $updated -replace 'BasisTrace/blob/v[\d.]+/docs/user-walkthrough.md', "BasisTrace/blob/v$version/docs/user-walkthrough.md"
+            $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/BasisTrace/releases/download/)v[^/"]+/(Gainz-(?:Windows|macOS))-v[^"]+?(\.zip(?:\.sha256)?)"', {
                 param($match)
                 "$($match.Groups[1].Value)v$version/$($match.Groups[2].Value)-v$version$($match.Groups[3].Value)`""
             })
-            $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/Gainz/releases/tag/)v[^"]+"', {
+            $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/BasisTrace/releases/tag/)v[^"]+"', {
                 param($match)
                 "$($match.Groups[1].Value)v$version`""
             })
@@ -190,4 +190,4 @@ if (Test-Path -LiteralPath $sampleZipPath) {
     }
 }
 
-Write-Host "Website sync complete for Gainz $version"
+Write-Host "Website sync complete for BasisTrace $version"
