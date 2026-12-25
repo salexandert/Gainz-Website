@@ -22,6 +22,21 @@ if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
     throw "Unexpected Gainz VERSION value: $version"
 }
 
+# A preview can illustrate the pilot without replacing the stable release fixture.
+$pilotSource = Join-Path $resolvedApp "docs\assets\pilot"
+$pilotMetadata = Join-Path $pilotSource "gainz-synthetic-audit-packet-sample.json"
+if (Test-Path -LiteralPath $pilotMetadata) {
+    $pilot = Get-Content -LiteralPath $pilotMetadata -Raw | ConvertFrom-Json
+    if ([version]$pilot.version -gt [version]($version.Split('-')[0])) {
+        $pilotZip = Join-Path $pilotSource "gainz-synthetic-audit-packet-sample.zip"
+        if ((Get-FileHash -Algorithm SHA256 -LiteralPath $pilotZip).Hash -ne $pilot.sha256) {
+            throw "Pilot sample checksum mismatch."
+        }
+        $downloadSource = $pilotSource
+        $sampleMetadataSource = $pilotMetadata
+    }
+}
+
 function Write-Utf8NoBom {
     param(
         [string]$Path,
@@ -99,7 +114,8 @@ if (Test-Path -LiteralPath $downloadSource) {
         New-Item -ItemType Directory -Path $downloadDestination | Out-Null
     }
 
-    $downloads = Get-ChildItem -LiteralPath $downloadSource -File
+    $downloads = Get-ChildItem -LiteralPath $downloadSource -File -Filter "gainz-synthetic-audit-packet-sample.*" |
+        Where-Object { $_.Extension -in '.json', '.zip' }
     foreach ($download in $downloads) {
         Copy-Item -LiteralPath $download.FullName -Destination $downloadDestination -Force
     }
