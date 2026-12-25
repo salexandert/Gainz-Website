@@ -1,0 +1,45 @@
+$ErrorActionPreference = "Stop"
+$root = Split-Path $PSScriptRoot
+$fixture = Join-Path ([IO.Path]::GetTempPath()) ("gainz-release-" + [guid]::NewGuid())
+try {
+    New-Item -ItemType Directory -Path "$fixture/app/docs/assets/screenshots" -Force | Out-Null
+    foreach ($file in 'scripts/sync-from-app.ps1','index.html','download/index.html','sample-packet/index.html') {
+        $target = Join-Path $fixture $file
+        New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $root $file) -Destination $target
+    }
+    $original = Get-Content "$fixture/download/index.html" -Raw
+    $pilotPattern = '(?s)<label id="pilot-label".*?</label>|<section class="release-options pilot".*?</section>'
+    $pilot = [regex]::Matches($original, $pilotPattern)
+    if ($pilot.Count -ne 2) { throw "Missing pilot label or release panel" }
+    foreach ($version in '9.8.7', '9.8.8') {
+        Set-Content "$fixture/app/VERSION" -Value $version -Encoding ascii
+        foreach ($extension in 'png','jpg') {
+            Set-Content "$fixture/app/docs/assets/screenshots/demo.$extension" -Value $version -Encoding ascii
+        }
+        & "$fixture/scripts/sync-from-app.ps1" -AppRepoPath "$fixture/app"
+        foreach ($extension in 'png','jpg') {
+            if ((Get-Content "$fixture/assets/screenshots/demo.$extension") -ne $version) {
+                throw "Screenshot sync skipped $extension for $version"
+            }
+        }
+        $page = Get-Content "$fixture/download/index.html" -Raw
+        if (($pilot.Value -join '') -cne ([regex]::Matches($page, $pilotPattern).Value -join '')) {
+            throw "Stable sync modified pilot"
+        }
+        foreach ($os in 'Windows','macOS') {
+            $zip = "Gainz-$os-v$version.zip"
+            if ([regex]::Matches($page, [regex]::Escape($zip)).Count -ne 4) {
+                throw "Check package link, checksum, filename and command for $zip"
+            }
+        }
+        if (!$page.Contains("Stable $version") -or !$page.Contains("/blob/v$version/docs/user-walkthrough.md")) {
+            throw "Stable release selection and walkthrough must match"
+        }
+    }
+} finally {
+    if ((Split-Path $fixture -Leaf) -match '^gainz-release-[0-9a-f-]{36}$' -and
+        (Split-Path $fixture) -eq [IO.Path]::GetTempPath().TrimEnd('\')) {
+        Remove-Item -LiteralPath $fixture -Recurse -Force
+    }
+}

@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gainz | Private offline crypto tax reconciliation</title>
-    <meta name="description" content="Gainz is a free private offline desktop app for crypto CSV reconciliation, holdings review, missing basis work, tax evidence inventory, and CPA-ready draft audit packets.">
-    <link rel="canonical" href="https://cryptogainz.store/">
-    <meta property="og:title" content="Gainz | Private offline crypto tax reconciliation">
+    <title>BasisTrace | Private offline crypto tax reconciliation</title>
+    <meta name="description" content="BasisTrace is a free private offline desktop app for crypto CSV reconciliation, holdings review, missing basis work, tax evidence inventory, and CPA-ready draft audit packets.">
+    <link rel="canonical" href="https://basistrace.app/">
+    <meta property="og:title" content="BasisTrace | Private offline crypto tax reconciliation">
     <meta property="og:description" content="A free desktop app for reconciling crypto records and preparing CPA-ready draft audit packets without uploading transaction history.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://cryptogainz.store/">
-    <meta property="og:site_name" content="Gainz">
-    <meta property="og:image" content="https://cryptogainz.store/assets/screenshots/gainz-holdings-accounting.png">
+    <meta property="og:url" content="https://basistrace.app/">
+    <meta property="og:site_name" content="BasisTrace">
+    <meta property="og:image" content="https://basistrace.app/assets/screenshots/gainz-holdings-accounting.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Gainz | Private offline crypto tax reconciliation">
+    <meta name="twitter:title" content="BasisTrace | Private offline crypto tax reconciliation">
     <meta name="twitter:description" content="Import CSVs, review missing basis and holdings gaps, scan tax evidence by reference, and generate CPA-ready draft audit packets without uploading transaction history.">
     <link rel="icon" href="/assets/gainz_logo.png">
     <link rel="stylesheet" href="/styles.css">
@@ -21,11 +21,11 @@
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "Gainz",
+        "name": "BasisTrace",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Windows, macOS",
         "softwareVersion": "0.2.51",
-        "url": "https://cryptogainz.store/",
+        "url": "https://basistrace.app/",
         "downloadUrl": "https://github.com/salexandert/Gainz/releases/latest/download/Gainz-Windows.zip",
         "description": "Private offline crypto tax reconciliation software for dashboard-guided holdings review, basis links, tax evidence inventory, report exports, and CPA-ready draft audit packet preparation.",
         "offers": {
@@ -39,79 +39,51 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Gainz home">
+      <a class="brand" href="/" aria-label="BasisTrace home">
         <img src="/assets/gainz_logo.png" alt="" width="42" height="42">
-        <span>Gainz</span>
+        <span>BasisTrace</span>
       </a>
-      <nav aria-label="Primary navigation">
+      <nav class="compact-nav" aria-label="Primary navigation">
         <a href="/start-here/">Start Here</a>
+        <a href="/start-here/#get-help">Get help</a>
+        <details>
+          <summary>More</summary>
+          <div>
         <a href="#screenshots">Screenshots</a>
         <a href="#workflow">Workflow</a>
         <a href="/sample-packet/">Sample Packet</a>
         <a href="/guides/">Guides</a>
         <a href="/privacy/">Privacy</a>
         <a href="https://github.com/salexandert/Gainz/wiki">Wiki</a>
+          </div>
+        </details>
       </nav>
-      <a href="/start-here/#get-help">Get help</a>
       <a class="header-download" href="/download/">Download</a>
     </header>
 
     <main id="main">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">Free private offline desktop tool</p>
-          <h1>Private offline crypto tax reconciliation</h1>
-          <p class="hero-lede">
-            Import CSVs, review missing basis and holdings gaps, scan tax evidence by reference,
-            and generate CPA-ready draft audit packets without uploading your transaction history.
-          </p>
+          <p class="eyebrow">Private, offline crypto tax reconciliation</p>
+          <h1>BasisTrace</h1>
+          <p class="hero-lede">Trace missing cost basis across exchange exports, flag uncertain transfers and prepare a review packet for your CPA. Your records stay on your computer.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="/download/">Download Gainz</a>
-            <a class="button button-secondary" href="/start-here/">Start here</a>
+            <a class="button button-primary" href="/download/">Download BasisTrace</a>
+            <a class="button button-secondary" href="/sample-packet/">Explore a sample packet</a>
           </div>
-          <div class="trust-row" aria-label="Product assurances">
-            <span>Latest release 0.2.51</span>
-            <span>No transaction upload required</span>
-            <span>Reference-only tax evidence by default</span>
-            <span>Audit packet exports</span>
-          </div>
+          <p class="release-note">Latest release 0.2.51 · Windows and macOS · Previously Gainz</p>
         </div>
         <figure class="hero-shot">
-          <a href="/assets/guided-progress-preview.png"><img src="/assets/guided-progress-preview.png" width="1180" height="350" alt="Six-stage green progress bar from Source Files to Export, with a generated draft packet and three open review groups."></a>
-          <figcaption>Preview of Gainz 0.2.52: the green progress bar follows your review from source files to export. A completed export can still contain unresolved items.</figcaption>
+          <a href="/assets/screenshots/gainz-gap.jpg"><img src="/assets/screenshots/gainz-gap.jpg" width="1280" height="900" alt="BasisTrace preview showing the gap review for a synthetic transaction."></a>
+          <figcaption>Preview with synthetic records. Open the image for a closer look.</figcaption>
         </figure>
       </section>
 
       <section class="section-shell">
-        <div class="section-kicker">Positioning</div>
-        <h2>Built for messy records, privacy, and CPA handoff.</h2>
-        <p class="section-intro">
-          Gainz is not trying to replace hosted crypto tax platforms for fast account sync or one-click filing.
-          Its lane is offline reconciliation for people who need to explain old CSVs, missing basis, current holdings,
-          prior-year evidence, and open review work without first uploading raw tax history.
-        </p>
-        <div class="workflow-grid comparison-grid">
-          <article>
-            <span>Cloud apps</span>
-            <h3>Fast sync and filing</h3>
-            <p>Useful when you want hosted workflows, exchange connections, and direct filing paths.</p>
-          </article>
-          <article>
-            <span>Open-source tools</span>
-            <h3>Private but technical</h3>
-            <p>Useful for technical users, but often less focused on guided review queues and CPA packet handoff.</p>
-          </article>
-          <article>
-            <span>Gainz</span>
-            <h3>Offline reconciliation</h3>
-            <p>Focuses on holdings gaps, missing basis, evidence inventory, work order output, and audit packet structure.</p>
-          </article>
-          <article>
-            <span>Review model</span>
-            <h3>Draft until resolved</h3>
-            <p>Unresolved blockers stay visible in exports and packets instead of being hidden behind a final number.</p>
-          </article>
-        </div>
+        <div class="section-kicker">Missing basis example</div>
+        <h2>You sold 0.5 BCH. Your records explain only 0.2 BCH.</h2>
+        <p class="hero-lede">The remaining 0.3 BCH needs an earlier purchase or other acquisition record. Import the missing file or leave a question for your CPA. A draft packet keeps the gap visible without inventing a purchase price.</p>
+        <a href="/start-here/">Try the demo with synthetic records</a>
       </section>
 
       <section id="workflow" class="section-shell">
@@ -148,7 +120,7 @@
             <h2>Inspect an audit packet before using real data.</h2>
           </div>
           <p>
-            This ZIP is generated from Gainz demo CSVs only. It shows the packet structure,
+            This ZIP is generated from BasisTrace demo CSVs only. It shows the packet structure,
             CPA-facing notes, privacy/evidence handling, source manifests, Form 8949-style totals,
             holdings reconciliation, and work order files without exposing private records.
           </p>
@@ -165,7 +137,7 @@
           </article>
           <article>
             <h3>Download demo output</h3>
-            <p>Use this to review what Gainz produces before importing your own CSVs.</p>
+            <p>Use this to review what BasisTrace produces before importing your own CSVs.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="/sample-packet/">View sample packet page</a>
               <a class="button button-secondary" href="/assets/downloads/gainz-synthetic-audit-packet-sample.zip">Download ZIP</a>
@@ -184,7 +156,7 @@
         <div class="docs-grid">
           <a href="/user-walkthrough/">
             <strong>Walkthrough</strong>
-            <span>Follow Gainz from import to audit packet.</span>
+            <span>Follow BasisTrace from import to audit packet.</span>
           </a>
           <a href="https://github.com/salexandert/Gainz/wiki">
             <strong>GitHub Wiki</strong>
@@ -196,11 +168,11 @@
           </a>
           <a href="https://github.com/salexandert/Gainz/blob/main/docs/how-gainz-calculates-basis.md">
             <strong>Basis Methodology</strong>
-            <span>Learn how Gainz links sales to acquisition lots.</span>
+            <span>Learn how BasisTrace links sales to acquisition lots.</span>
           </a>
           <a href="/privacy/">
             <strong>Offline Privacy</strong>
-            <span>See what Gainz stores locally and how packet evidence is handled.</span>
+            <span>See what BasisTrace stores locally and how packet evidence is handled.</span>
           </a>
         </div>
       </section>
@@ -209,7 +181,7 @@
         <div class="section-kicker">Common reconciliation problems</div>
         <h2>Start with the specific issue you are trying to explain.</h2>
         <p class="section-intro">
-          Gainz is strongest when broad tax software guidance is too generic and the real problem is a messy record trail.
+          BasisTrace is strongest when broad tax software guidance is too generic and the real problem is a messy record trail.
         </p>
         <div class="docs-grid">
           <a href="/missing-cost-basis/">
@@ -230,7 +202,7 @@
           </a>
           <a href="/offline-crypto-tax-software/">
             <strong>Offline Crypto Tax Software</strong>
-            <span>See where Gainz fits beside cloud apps and manual spreadsheets.</span>
+            <span>See where BasisTrace fits beside cloud apps and manual spreadsheets.</span>
           </a>
           <a href="/cash-app-bitcoin-csv/">
             <strong>Cash App Bitcoin CSV</strong>
@@ -242,7 +214,7 @@
           </a>
           <a href="/analytics/">
             <strong>Website Analytics</strong>
-            <span>How Gainz measures public-site visits and downloads without app telemetry.</span>
+            <span>How BasisTrace measures public-site visits and downloads without app telemetry.</span>
           </a>
         </div>
       </section>
@@ -251,43 +223,47 @@
         <div class="section-heading-row">
           <div>
             <div class="section-kicker">Product screenshots</div>
-            <h2>What users see inside Gainz.</h2>
+            <h2>What users see inside BasisTrace.</h2>
           </div>
           <p>
-            Public download workflow, shown with synthetic data. Select an image for a full-size view. The six-stage guided preview is shown above.
+            Preview of the next version using synthetic data. Published downloads may look different. Select an image to enlarge it.
           </p>
         </div>
         <div class="screenshot-grid">
           <figure>
-            <a href="/assets/release-0251-home.jpg"><img src="/assets/release-0251-home.jpg" alt="Guided Reconciliation on the first Import step"></a>
+            <a href="/assets/screenshots/gainz-import-manage-data.jpg"><img src="/assets/screenshots/gainz-import-manage-data.jpg" alt="Choosing a first CSV or demo"></a>
             <figcaption>
               <strong>Guided Reconciliation</strong>
-              <span>Shows where the user is, what to do now, examples, and when the stage is complete.</span>
+              <span>Start with one exchange or wallet file. Add the others before answering questions.</span>
             </figcaption>
           </figure>
           <figure>
-            <a href="/assets/release-0251-receipt.jpg"><img src="/assets/release-0251-receipt.jpg" alt="Synthetic BCH receipt showing a $500 sale, $5 fee, and $495 net proceeds"></a>
+            <a href="/assets/screenshots/gainz-receipt.jpg"><img src="/assets/screenshots/gainz-receipt.jpg" alt="Synthetic BCH receipt showing a $500 sale, $5 fee, and $495 net proceeds"></a>
             <figcaption>
               <strong>Confirm imported values</strong>
-              <span>Keeps source gross value, fee, fee currency, and tax cost or proceeds separate.</span>
+              <span>Compare the original amount, fee and net proceeds against your CSV.</span>
             </figcaption>
           </figure>
           <figure>
-            <a href="/assets/release-0251-holdings.jpg"><img src="/assets/release-0251-holdings.jpg" alt="Current task asking for the amount of BCH actually held"></a>
+            <a href="/assets/screenshots/gainz-holdings-accounting.jpg"><img src="/assets/screenshots/gainz-holdings-accounting.jpg" alt="Current task asking for the amount of BCH actually held"></a>
             <figcaption>
               <strong>Declare current holdings</strong>
               <span>Enter what you hold before comparing it with your imported records.</span>
             </figcaption>
           </figure>
           <figure>
-            <a href="/assets/screenshots/gainz-professional-resolution-preview.png"><img src="/assets/screenshots/gainz-professional-resolution-preview.png" alt="Professional treatment preview showing fees, net proceeds, and before and after totals"></a>
+            <a href="/assets/screenshots/gainz-gap.jpg"><img src="/assets/screenshots/gainz-gap.jpg" alt="Reviewing 0.3 BCH with missing acquisition records"></a>
+            <figcaption><strong>Investigate missing records</strong><span>See which part of a sale is supported and which part still needs evidence.</span></figcaption>
+          </figure>
+          <figure>
+            <a href="/assets/screenshots/gainz-professional-resolution-preview.jpg"><img src="/assets/screenshots/gainz-professional-resolution-preview.jpg" alt="Professional treatment preview showing fees, net proceeds, and before and after totals"></a>
             <figcaption>
               <strong>Review calculation impact</strong>
               <span>Shows exact source economics and before/after totals before a reversible professional-directed treatment is applied.</span>
             </figcaption>
           </figure>
           <figure>
-            <a href="/assets/release-0251-export.jpg"><img src="/assets/release-0251-export.jpg" alt="Readiness review listing the remaining holdings, basis, and tax evidence questions"></a>
+            <a href="/assets/screenshots/gainz-export-audit-readiness.jpg"><img src="/assets/screenshots/gainz-export-audit-readiness.jpg" alt="Draft export review with open questions"></a>
             <figcaption>
               <strong>Reports & Export</strong>
               <span>See which questions remain open before generating a draft packet.</span>
@@ -298,12 +274,12 @@
         <p>These two examples use synthetic documents in a development build, not the current public download.</p>
         <div class="screenshot-grid">
           <figure>
-            <a href="/assets/document-review-ambiguous.jpg"><img loading="lazy" width="1507" height="851" src="/assets/document-review-ambiguous.jpg" alt="Gainz identifies a possible Schedule D but finds no clearly labeled amount for the tax year."></a>
+            <a href="/assets/screenshots/gainz-document-ambiguous.jpg"><img loading="lazy" width="1504" height="834" src="/assets/screenshots/gainz-document-ambiguous.jpg" alt="BasisTrace identifies a possible Schedule D but finds no clearly labeled amount for the tax year."></a>
             <figcaption><strong>When the PDF is ambiguous</strong><span>Check the original document instead of accepting a guessed total.</span></figcaption>
           </figure>
           <figure>
-            <a href="/assets/document-review-findings.jpg"><img loading="lazy" width="1507" height="851" src="/assets/document-review-findings.jpg" alt="Document review shows two possible years and page-one cost basis and gain or loss findings marked unverified."></a>
-            <figcaption><strong>When Gainz finds a value</strong><span>Compare the suggestion with the cited page. Saving the document year and type does not change filed totals.</span></figcaption>
+            <a href="/assets/screenshots/gainz-document-findings.jpg"><img loading="lazy" width="1489" height="826" src="/assets/screenshots/gainz-document-findings.jpg" alt="Document review shows page-one cost basis and gain or loss findings marked unverified."></a>
+            <figcaption><strong>When BasisTrace finds a value</strong><span>Compare the suggestion with the cited page. Saving the document year and type does not change filed totals.</span></figcaption>
           </figure>
         </div>
       </section>
@@ -313,7 +289,7 @@
           <div class="section-kicker">Privacy and control</div>
           <h2>Offline and private by design.</h2>
           <p>
-            Gainz runs on your computer. It does not require a hosted account, exchange API sync,
+            BasisTrace runs on your computer. It does not require a hosted account, exchange API sync,
             wallet sync, or transaction-history upload for the reconciliation workflow. Tax evidence
             scans default to reference-only records unless you explicitly choose packet copy.
           </p>
@@ -328,7 +304,7 @@
 
       <section class="section-shell">
         <div class="section-kicker">Fit</div>
-        <h2>Who Gainz is for.</h2>
+        <h2>Who BasisTrace is for.</h2>
         <div class="docs-grid fit-grid">
           <a href="/start-here/">
             <strong>Good fit</strong>
@@ -343,24 +319,24 @@
 
       <section class="support-download">
         <article>
-          <h2>Download Gainz</h2>
-          <p>Get Gainz 0.2.51 Windows and macOS packages from GitHub. Review release notes before installing or updating.</p>
-          <a class="button button-primary" href="/download/">Download Gainz</a>
+          <h2>Download BasisTrace</h2>
+          <p>Get BasisTrace 0.2.51 Windows and macOS packages from GitHub. Review release notes before installing or updating.</p>
+          <a class="button button-primary" href="/download/">Download BasisTrace</a>
         </article>
         <article id="donate">
           <h2>Support development</h2>
           <p>
-            Gainz is free to use locally. Donations help fund parser fixes, desktop packaging,
+            BasisTrace is free to use locally. Donations help fund parser fixes, desktop packaging,
             documentation, and audit-packet improvements.
           </p>
-          <a class="button button-secondary" href="/donations/">Support Gainz</a>
+          <a class="button button-secondary" href="/donations/">Support BasisTrace</a>
         </article>
       </section>
 
       <section class="disclaimer">
         <h2>Important disclaimer</h2>
         <p>
-          Gainz helps organize crypto records and generate reports. It does not provide
+          BasisTrace helps organize crypto records and generate reports. It does not provide
           tax, legal, financial, investment, accounting, or other professional advice.
           Reports and audit packets should be reviewed by the user and a qualified tax
           professional before relying on them.
@@ -370,8 +346,8 @@
 
     <footer class="site-footer">
       <div>
-        <strong>Gainz</strong>
-        <span>Public website for cryptogainz.store.</span>
+        <strong>BasisTrace</strong>
+        <span>Public website for basistrace.app.</span>
       </div>
       <nav aria-label="Footer navigation">
         <a href="https://github.com/salexandert/Gainz">GitHub</a>
@@ -380,7 +356,7 @@
         <a href="https://github.com/salexandert/Gainz/wiki">Wiki</a>
         <a href="/analytics/">Analytics</a>
         <a href="/download/">Download</a>
-        <a href="/donations/">Support Gainz</a>
+        <a href="/donations/">Support BasisTrace</a>
       </nav>
     </footer>
   </body>

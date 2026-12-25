@@ -68,7 +68,7 @@ function Update-VersionText {
         param($match)
         $match.Groups[1].Value + $version
     })
-    $updated = [regex]::Replace($updated, "(Gainz\s+)$semver", {
+    $updated = [regex]::Replace($updated, "((?:BasisTrace|Gainz)\s+)$semver", {
         param($match)
         $match.Groups[1].Value + $version
     })
@@ -84,7 +84,7 @@ if (-not (Test-Path -LiteralPath $screenshotDestination)) {
     New-Item -ItemType Directory -Path $screenshotDestination | Out-Null
 }
 
-$screenshots = Get-ChildItem -LiteralPath $screenshotSource -Filter "*.png" -File
+$screenshots = Get-ChildItem -LiteralPath $screenshotSource -File | Where-Object { $_.Extension -in '.png', '.jpg' }
 if ($screenshots.Count -eq 0) {
     Write-Warning "No screenshots found in $screenshotSource"
 } else {
@@ -117,7 +117,11 @@ foreach ($htmlFile in $htmlFiles) {
         param($text)
         $updated = Update-VersionText -Text $text
         if ($htmlFile -eq "download\index.html") {
-            $updated = $updated -replace 'Gainz-Windows-v[\d.]+\.zip -Algorithm', "Gainz-Windows-v$version.zip -Algorithm"
+            # Only update the stable panel. Pilot filenames and older advisories stay pinned.
+            $updated = [regex]::Replace($updated, '(?s)<label id="stable-label".*?</label>|<section class="release-options stable".*?</section>', {
+                param($match)
+                $match.Value -replace '\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', $version
+            })
             $updated = $updated -replace 'Gainz/blob/v[\d.]+/docs/user-walkthrough.md', "Gainz/blob/v$version/docs/user-walkthrough.md"
             $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/Gainz/releases/download/)v[^/"]+/(Gainz-(?:Windows|macOS))-v[^"]+?(\.zip(?:\.sha256)?)"', {
                 param($match)

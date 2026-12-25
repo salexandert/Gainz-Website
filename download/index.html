@@ -3,120 +3,129 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Download Gainz 0.2.51</title>
-    <meta name="description" content="Download Gainz 0.2.51 for Windows or macOS, verify checksums, and review SmartScreen and privacy notes before running the app.">
-    <link rel="canonical" href="https://cryptogainz.store/download/">
+    <title>Download BasisTrace 0.2.51</title>
+    <meta name="description" content="Download BasisTrace 0.2.51 for Windows or macOS, verify checksums, and review SmartScreen and privacy notes before running the app.">
+    <link rel="canonical" href="https://basistrace.app/download/">
     <link rel="icon" href="/assets/gainz_logo.png">
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Gainz home">
+      <a class="brand" href="/" aria-label="BasisTrace home">
         <img src="/assets/gainz_logo.png" alt="" width="42" height="42">
-        <span>Gainz</span>
+        <span>BasisTrace</span>
       </a>
-      <nav aria-label="Primary navigation">
+      <nav class="compact-nav" aria-label="Primary navigation">
         <a href="/start-here/">Start Here</a>
+        <a href="/start-here/#get-help">Get help</a>
+        <details>
+          <summary>More</summary>
+          <div>
         <a href="/sample-packet/">Sample Packet</a>
         <a href="/guides/">Guides</a>
         <a href="/privacy/">Privacy</a>
         <a href="https://github.com/salexandert/Gainz/wiki">Wiki</a>
+          </div>
+        </details>
       </nav>
-      <a href="/start-here/#get-help">Get help</a>
       <a class="header-download" href="/download/">Download</a>
     </header>
 
     <main id="main">
-      <section class="hero download-hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Current release</p>
-          <h1>Download Gainz 0.2.51.</h1>
-          <p class="hero-lede">
-            Gainz runs locally on your computer. Download only from this page or the official GitHub release,
-            then verify the checksum if you want an extra integrity check.
-          </p>
-          <div class="trust-row" aria-label="Release status">
-            <span>Version 0.2.51</span>
-            <span>Release assets served by GitHub</span>
-            <span>Private offline workflow</span>
+      <h1 class="download-title">Download BasisTrace</h1>
+      <p><strong>Private, offline crypto tax reconciliation.</strong> Bring your exchange and wallet records together, investigate missing history, and prepare a draft for your tax professional.</p>
+      <p>Published downloads use the filenames shown below. Match the ZIP to its checksum before opening it.</p>
+      <aside class="import-advisory" aria-label="Import advisory">
+        <strong>Import advisory for 0.2.51:</strong> BasisTrace can mistake Coinbase sends for sales and skip distinct Cash App buys as duplicates.
+        Back up your save and original files first. For a fresh comparison, unzip the pilot into a separate folder, start with an empty save and compare imported rows with your originals. Keep your existing save unchanged.
+      </aside>
+      <fieldset class="release-picker">
+        <legend>Choose a release</legend>
+        <input type="radio" name="release" id="stable" checked>
+        <label id="stable-label" for="stable">Stable 0.2.51</label>
+        <input type="radio" name="release" id="pilot">
+        <label id="pilot-label" for="pilot">CPA pilot 0.2.52</label>
+        <section class="release-options stable" aria-labelledby="stable-label">
+          <p>Standard release. Check the import advisory above before relying on transaction counts or classifications.</p>
+          <div class="download-grid">
+            <article class="release-card">
+              <h2>Windows</h2>
+              <div class="hero-actions">
+                <a class="button button-primary" href="https://github.com/salexandert/Gainz/releases/download/v0.2.51/Gainz-Windows-v0.2.51.zip">Download Windows ZIP</a>
+                <a href="https://github.com/salexandert/Gainz/releases/download/v0.2.51/Gainz-Windows-v0.2.51.zip.sha256">Checksum file</a>
+              </div>
+              <a href="#smartscreen">Why am I seeing a SmartScreen warning?</a>
+              <p>Unzip <code>Gainz-Windows-v0.2.51.zip</code> and open <code>Gainz.exe</code>.</p>
+              <details>
+                <summary>Verify SHA-256</summary>
+                <p>In the ZIP folder, run this in PowerShell and compare the result with the checksum file above.</p>
+                <pre><code>Get-FileHash .\Gainz-Windows-v0.2.51.zip -Algorithm SHA256</code></pre>
+              </details>
+            </article>
+            <article class="release-card">
+              <h2>macOS</h2>
+              <div class="hero-actions">
+                <a class="button button-primary" href="https://github.com/salexandert/Gainz/releases/download/v0.2.51/Gainz-macOS-v0.2.51.zip">Download macOS ZIP</a>
+                <a href="https://github.com/salexandert/Gainz/releases/download/v0.2.51/Gainz-macOS-v0.2.51.zip.sha256">Checksum file</a>
+              </div>
+              <p>Unzip <code>Gainz-macOS-v0.2.51.zip</code> and open <code>Gainz.app</code>.</p>
+              <details>
+                <summary>Verify SHA-256</summary>
+                <p>In the ZIP folder, run this in Terminal and compare the result with the checksum file above.</p>
+                <pre><code>shasum -a 256 Gainz-macOS-v0.2.51.zip</code></pre>
+              </details>
+            </article>
           </div>
-        </div>
-        <aside class="trust-panel">
-          <h2>Before you run it</h2>
-          <ul>
-            <li>Unzip the package first.</li>
-            <li>Windows users may see SmartScreen; verify the official source and checksum before continuing.</li>
-            <li>Your data stays in local files unless you sync, share, or back it up elsewhere.</li>
-            <li>Gainz is documentation support, not tax, legal, or financial advice.</li>
-          </ul>
-        </aside>
-      </section>
+          <div class="hero-actions">
+            <a href="https://github.com/salexandert/Gainz/blob/v0.2.51/docs/user-walkthrough.md">Stable walkthrough (0.2.51)</a>
+            <a href="https://github.com/salexandert/Gainz/releases/tag/v0.2.51">Release notes (0.2.51)</a>
+          </div>
+        </section>
+        <section class="release-options pilot" aria-labelledby="pilot-label">
+          <p>Free prerelease for professional review. Try the synthetic missing-basis demo first. Pilot results do not establish filing readiness.</p>
+          <div class="download-grid">
+            <article class="release-card">
+              <h2>Windows</h2>
+              <div class="hero-actions">
+                <a class="button button-primary" href="https://github.com/salexandert/Gainz/releases/download/pilot-v0.2.52/Gainz-Windows-v0.2.52.zip">Download Windows ZIP</a>
+                <a href="https://github.com/salexandert/Gainz/releases/download/pilot-v0.2.52/Gainz-Windows-v0.2.52.zip.sha256">Checksum file</a>
+              </div>
+              <a href="#smartscreen">Why am I seeing a SmartScreen warning?</a>
+              <p>Unzip <code>Gainz-Windows-v0.2.52.zip</code> and open <code>Gainz.exe</code>.</p>
+              <details>
+                <summary>Verify SHA-256</summary>
+                <p>In the ZIP folder, run this in PowerShell and compare the result with the checksum file above.</p>
+                <pre><code>Get-FileHash .\Gainz-Windows-v0.2.52.zip -Algorithm SHA256</code></pre>
+              </details>
+            </article>
+            <article class="release-card">
+              <h2>macOS</h2>
+              <div class="hero-actions">
+                <a class="button button-primary" href="https://github.com/salexandert/Gainz/releases/download/pilot-v0.2.52/Gainz-macOS-v0.2.52.zip">Download macOS ZIP</a>
+                <a href="https://github.com/salexandert/Gainz/releases/download/pilot-v0.2.52/Gainz-macOS-v0.2.52.zip.sha256">Checksum file</a>
+              </div>
+              <p>Unzip <code>Gainz-macOS-v0.2.52.zip</code> and open <code>Gainz.app</code>.</p>
+              <details>
+                <summary>Verify SHA-256</summary>
+                <p>In the ZIP folder, run this in Terminal and compare the result with the checksum file above.</p>
+                <pre><code>shasum -a 256 Gainz-macOS-v0.2.52.zip</code></pre>
+              </details>
+            </article>
+          </div>
+          <div class="hero-actions">
+            <a href="https://github.com/salexandert/Gainz/blob/pilot-v0.2.52/docs/user-walkthrough.md">Pilot walkthrough (0.2.52)</a>
+            <a href="https://github.com/salexandert/Gainz/releases/tag/pilot-v0.2.52">Release notes (0.2.52)</a>
+          </div>
+        </section>
+      </fieldset>
 
       <section class="section-shell">
-        <div class="section-kicker">Packages</div>
-        <h2>Choose your operating system.</h2>
-        <div class="download-grid">
-          <article class="release-card">
-            <h3>Windows</h3>
-            <p>Download, unzip, then double-click <code>Gainz.exe</code>.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/salexandert/Gainz/releases/download/v0.2.51/Gainz-Windows-v0.2.51.zip">Download Windows ZIP</a>
-              <a class="button button-secondary" href="https://github.com/salexandert/Gainz/releases/download/v0.2.51/Gainz-Windows-v0.2.51.zip.sha256">Checksum file</a>
-            </div>
-            <div class="checksum-block">
-              <span>SHA-256</span>
-              <code>Use the linked .sha256 file for the current release package.</code>
-            </div>
-          </article>
-          <article class="release-card">
-            <h3>macOS</h3>
-            <p>Download, unzip, then open <code>Gainz.app</code>.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/salexandert/Gainz/releases/download/v0.2.51/Gainz-macOS-v0.2.51.zip">Download macOS ZIP</a>
-              <a class="button button-secondary" href="https://github.com/salexandert/Gainz/releases/download/v0.2.51/Gainz-macOS-v0.2.51.zip.sha256">Checksum file</a>
-            </div>
-            <div class="checksum-block">
-              <span>SHA-256</span>
-              <code>Use the linked .sha256 file for the current release package.</code>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-shell">
-        <div class="section-kicker">Free CPA pilot</div>
-        <h2>Try the 0.2.52 prerelease.</h2>
-        <p>Start with the synthetic missing-basis demo to review import receipts, record unknown balances, and generate a draft CPA packet. Pilot results are for review, not a filing-readiness guarantee.</p>
-        <p><a href="https://github.com/salexandert/Gainz/releases/tag/pilot-v0.2.52">Pilot downloads, checksums and release notes</a></p>
-        <a href="https://github.com/salexandert/Gainz/blob/pilot-v0.2.52/docs/user-walkthrough.md">Pilot walkthrough</a>
-      </section>
-
-      <section class="section-shell">
-        <div class="section-kicker">Verify</div>
-        <h2>How to check the download.</h2>
-        <div class="docs-grid fit-grid">
-          <article>
-            <h3>Windows checksum</h3>
-            <p>After downloading, run PowerShell in the folder with the ZIP:</p>
-            <pre><code>Get-FileHash .\Gainz-Windows-v0.2.51.zip -Algorithm SHA256</code></pre>
-            <p>For the pilot, substitute the pilot ZIP filename. Compare the result with the checksum from the same release.</p>
-          </article>
-          <article>
-            <h3>Release notes</h3>
-            <p>Review the official GitHub release page for attached packages, checksum files, and release notes.</p>
-            <a class="button button-secondary" href="https://github.com/salexandert/Gainz/releases/tag/v0.2.51">Open release notes</a>
-            <p><a href="https://github.com/salexandert/Gainz/blob/v0.2.51/docs/user-walkthrough.md">Stable release walkthrough</a></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-shell">
-        <div class="section-kicker">SmartScreen</div>
+        <div class="section-kicker" id="smartscreen">SmartScreen</div>
         <h2>Why Windows may warn you.</h2>
         <p class="section-intro">
           Microsoft Defender SmartScreen may show
-          an unknown-publisher warning even for the official ZIP. Only run packages downloaded from cryptogainz.store
+          an unknown-publisher warning even for the official ZIP. Only run packages downloaded from basistrace.app
           or the official GitHub repository.
         </p>
         <div class="hero-actions">
@@ -125,13 +134,13 @@
           <a class="button button-secondary" href="/start-here/">First-time walkthrough</a>
         </div>
       </section>
-      <p class="section-intro">Gainz is free to use. After trying it, you can <a href="/donations/">support development with an optional donation</a>.</p>
+      <p class="section-intro">BasisTrace is free to use. After trying it, you can <a href="/donations/">support development with an optional donation</a>.</p>
     </main>
 
     <footer class="site-footer">
       <div>
-        <strong>Gainz</strong>
-        <span>Public website for cryptogainz.store.</span>
+        <strong>BasisTrace</strong>
+        <span>Public website for basistrace.app.</span>
       </div>
       <nav aria-label="Footer navigation">
         <a href="/">Home</a>

@@ -2,6 +2,18 @@
   publish = "."
   command = ""
 
+[[redirects]]
+  from = "https://cryptogainz.store/*"
+  to = "https://basistrace.app/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.cryptogainz.store/*"
+  to = "https://basistrace.app/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

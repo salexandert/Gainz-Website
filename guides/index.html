@@ -2,23 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gainz Guides</title>
-    <meta name="description" content="Gainz guides for getting started, privacy, sample audit packets, cost basis, current holdings, Cash App, Coinbase, and CPA handoff.">
-    <link rel="canonical" href="https://cryptogainz.store/guides/">
+    <title>BasisTrace Guides</title>
+    <meta name="description" content="BasisTrace guides for getting started, privacy, sample audit packets, cost basis, current holdings, Cash App, Coinbase, and CPA handoff.">
+    <link rel="canonical" href="https://basistrace.app/guides/">
     <link rel="icon" href="/assets/gainz_logo.png">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/guides/library.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Gainz home">
+      <a class="brand" href="/" aria-label="BasisTrace home">
         <img src="/assets/gainz_logo.png" alt="" width="42" height="42">
-        <span>Gainz</span>
+        <span>BasisTrace</span>
       </a>
       <nav aria-label="Primary navigation">
         <a href="/start-here/">Start Here</a>
-        <a href="/download/">Download</a>
+        <a href="/start-here/#get-help">Get help</a>
         <a href="/sample-packet/">Sample Packet</a>
         <a href="/privacy/">Privacy</a>
         <a href="https://github.com/salexandert/Gainz/wiki">Wiki</a>
@@ -26,132 +28,110 @@
       <a class="header-download" href="/download/">Download</a>
     </header>
 
-    <main id="main">
-      <section class="hero guide-hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Guide hub</p>
-          <h1>Learn the Gainz workflow.</h1>
-          <p class="hero-lede">
-            Start with the plain-English pages here. Use the GitHub wiki when you need the full manual,
-            screenshots, and detailed source-specific guides.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="/start-here/">Start here</a>
-            <a class="button button-secondary" href="https://github.com/salexandert/Gainz/wiki">Open full wiki</a>
+    <main id="main" class="guide-hub">
+      <section>
+        <p class="eyebrow">Guides</p>
+        <h1>What do you need help with?</h1>
+        <div class="guide-paths">
+          <div><h2>I haven't installed the app yet.</h2><a href="/download/">Download the app</a><br><a href="/download/#smartscreen">Why am I seeing a SmartScreen warning?</a></div>
+          <div><h2>I want to see what I'll get.</h2><a href="/sample-packet/">Explore the sample packet</a><p>See what a CPA receives using fictional records.</p></div>
+          <div><h2>Something looks wrong after import.</h2><a href="/missing-cost-basis/">Missing cost basis</a> for sales without purchase history.<br><a href="/wrong-crypto-holdings/">Wrong holdings</a> for a balance mismatch.</div>
+        </div>
+      </section>
+      <section id="library">
+        <h2>Guide library</h2>
+        <div hidden id="guide-tools">
+          <label for="guide-search">Search guides or paste an error message</label>
+          <input type="search" id="guide-search" autocomplete="off" spellcheck="false" maxlength="300" aria-describedby="search-hint">
+          <p id="search-hint">Search stays in this tab. Leave out private records, addresses and filenames.</p>
+          <div class="guide-topics" role="group" aria-label="Filter by topic">
+            <button type="button" aria-pressed="false">Setup</button>
+            <button type="button" aria-pressed="false">Coinbase</button>
+            <button type="button" aria-pressed="false">Cash App</button>
+            <button type="button" aria-pressed="false">CPA handoff</button>
+            <button type="button" aria-pressed="false">Privacy</button>
+            <button type="button" id="clear-guides">Clear filters</button>
           </div>
+          <p role="status" id="guide-count"></p>
+          <p id="guide-empty" hidden>Try a shorter phrase or <a href="/start-here/#get-help">get help</a>.</p>
         </div>
-        <figure class="hero-shot">
-          <a href="/assets/release-0251-export.jpg"><img src="/assets/release-0251-export.jpg" alt="Readiness review showing open holdings, basis, and evidence questions"></a>
-          <figcaption>Reports & Export shows readiness, packet preview, generated files, and review details.</figcaption>
+        <article id="start-here" data-topics="Setup" data-keywords="first run login setup">
+          <h3>Getting started</h3>
+          <div><a href="/start-here/">Install and open your first local review</a> <small>Overview · ~2 min</small>
+          <br><a href="https://github.com/salexandert/Gainz/wiki/Using-Gainz-From-Import-To-Audit-Packet">Follow the workflow from import to export</a> <small>GitHub wiki</small></div>
+        </article>
+        <article id="download" data-topics="Setup" data-keywords="smartscreen blocked download exe zip cannot open">
+          <h3>Windows and macOS</h3>
+          <div><a href="/download/">Choose a package and verify its checksum</a> <small>Overview · ~2 min</small>
+          <br><a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/windows-smartscreen.md">Check a Windows publisher warning</a> <small>GitHub guide</small></div>
+        </article>
+        <article id="missing-cost-basis" data-topics="Coinbase Cash App" data-keywords="incomplete acquisition support missing acquisition basis sale row needs earlier acquisition basis">
+          <h3>Missing cost basis</h3>
+          <div><a href="/missing-cost-basis/">Find earlier purchases for unlinked sales</a> <small>Overview · ~2 min</small>
+          <br><a href="https://github.com/salexandert/Gainz/blob/main/docs/how-gainz-calculates-basis.md">Trace how FIFO matches purchases to sales</a> <small>GitHub guide</small></div>
+        </article>
+        <article id="wrong-crypto-holdings" data-topics="Coinbase Cash App" data-keywords="holdings needed balance mismatch unknown">
+          <h3>Wrong holdings</h3>
+          <div><a href="/wrong-crypto-holdings/">Compare wallet balances with imported records</a> <small>Overview · ~1 min</small>
+          <br><a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/current-holdings-reconciliation.md">Investigate a difference in declared holdings</a> <small>GitHub guide</small></div>
+        </article>
+        <article id="cash-app-bitcoin-csv" data-topics="Cash App" data-keywords="cashapp btc where did this withdrawal go $0 usd spot price">
+          <h3>Cash App Bitcoin CSV</h3>
+          <div><a href="/cash-app-bitcoin-csv/">What the export contains</a> <small>Overview · ~1 min</small>
+          <br><a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/cash-app-bitcoin-tax-csv.md">Check a withdrawal against incoming transfers</a> <small>GitHub guide</small></div>
+        </article>
+        <article id="coinbase-gdax-missing-basis" data-topics="Coinbase" data-keywords="coinbase pro send withdrawals">
+          <h3>Coinbase / GDAX missing basis</h3>
+          <div><a href="/coinbase-gdax-missing-basis/">Why purchase history may be missing</a> <small>Overview · ~1 min</small>
+          <br><a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/coinbase-missing-cost-basis.md">Compare Coinbase activity with older GDAX fills</a> <small>GitHub guide</small></div>
+        </article>
+        <article id="1099-da-reconciliation" data-topics="CPA handoff" data-keywords="1099da form 8949">
+          <h3>1099-DA reconciliation</h3>
+          <div><a href="/1099-da-reconciliation/">Compare broker proceeds with transaction history</a> <small>Overview · ~2 min</small></div>
+        </article>
+        <article id="crypto-audit-packet" data-topics="CPA handoff" data-keywords="readiness review not ready draft output required">
+          <h3>Draft audit packet</h3>
+          <div><a href="/crypto-audit-packet/">Review open questions before sharing a draft</a> <small>Overview · ~1 min</small>
+          <br><a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/crypto-cpa-checklist.md">Check what to bring to your preparer</a> <small>GitHub guide</small></div>
+        </article>
+        <article id="sample-packet" data-topics="CPA handoff" data-keywords="example download">
+          <h3>Sample packet</h3>
+          <div><a href="/sample-packet/">Inspect fictional records and a finished draft</a> <small>Overview · ~3 min</small></div>
+        </article>
+        <article id="privacy" data-topics="Privacy" data-keywords="onedrive icloud uploads">
+          <h3>Privacy</h3>
+          <div><a href="/privacy/">Understand local storage and synced folders</a> <small>Overview · ~3 min</small></div>
+        </article>
+        <article id="offline-crypto-tax-software" data-topics="Privacy" data-keywords="data network">
+          <h3>Working offline</h3>
+          <div><a href="/offline-crypto-tax-software/">Compare offline review with cloud tools</a> <small>Overview · ~1 min</small></div>
+        </article>
+        <article id="analytics" data-topics="Privacy" data-keywords="tracking">
+          <h3>Website analytics</h3>
+          <div><a href="/analytics/">See how website visits differ from app activity</a> <small>Overview · ~1 min</small></div>
+        </article>
+        <p><a href="https://github.com/salexandert/Gainz/wiki/Guides">Browse all guides on the GitHub wiki</a></p>
+      </section>
+      <section>
+        <p class="eyebrow">Workflow preview</p>
+        <h2>Import &rarr; Reconcile &rarr; Export a draft packet</h2>
+        <figure>
+          <a href="/assets/screenshots/gainz-export-audit-readiness.jpg"><img width="1489" height="826" src="/assets/screenshots/gainz-export-audit-readiness.jpg" alt="Export shows Not ready with three unresolved groups and draft output required"></a>
+          <figcaption>Not ready means there are questions to review. It doesn't mean your import failed. <small>0.2.52 development build, synthetic example. Published versions may differ.</small></figcaption>
         </figure>
-      </section>
-
-      <section class="section-shell">
-        <div class="section-kicker">Website guides</div>
-        <h2>Best first pages.</h2>
-        <div class="docs-grid">
-          <a href="/start-here/">
-            <strong>Start Here</strong>
-            <span>Plain-English first-run path from install to draft packet.</span>
-          </a>
-          <a href="/download/">
-            <strong>Download</strong>
-            <span>Current release, direct packages, checksums, and SmartScreen notes.</span>
-          </a>
-          <a href="/privacy/">
-            <strong>Privacy</strong>
-            <span>What Gainz stores locally, what it does not upload, and synced-folder cautions.</span>
-          </a>
-          <a href="/sample-packet/">
-            <strong>Sample Packet</strong>
-            <span>Inspect synthetic output before importing real transaction history.</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="section-shell">
-        <div class="section-kicker">Problem guides</div>
-        <h2>Common crypto reconciliation problems.</h2>
-        <div class="docs-grid">
-          <a href="/missing-cost-basis/">
-            <strong>Missing Cost Basis</strong>
-            <span>Turn missing basis into exact acquisition gaps and review tasks.</span>
-          </a>
-          <a href="/wrong-crypto-holdings/">
-            <strong>Wrong Holdings</strong>
-            <span>Compare declared holdings with imported activity and unresolved transfers.</span>
-          </a>
-          <a href="/1099-da-reconciliation/">
-            <strong>1099-DA Reconciliation</strong>
-            <span>Organize broker-form review alongside CSV and evidence records.</span>
-          </a>
-          <a href="/crypto-audit-packet/">
-            <strong>Crypto Audit Packet</strong>
-            <span>See what Gainz includes for CPA handoff and draft packet review.</span>
-          </a>
-          <a href="/offline-crypto-tax-software/">
-            <strong>Offline Crypto Tax Software</strong>
-            <span>Understand Gainz's offline/private lane.</span>
-          </a>
-          <a href="/cash-app-bitcoin-csv/">
-            <strong>Cash App Bitcoin CSV</strong>
-            <span>Review Cash App Bitcoin exports and missing USD value warnings.</span>
-          </a>
-          <a href="/coinbase-gdax-missing-basis/">
-            <strong>Coinbase/GDAX Missing Basis</strong>
-            <span>Review old Coinbase, Pro, GDAX, convert, and transfer gaps.</span>
-          </a>
-          <a href="/analytics/">
-            <strong>Website Analytics</strong>
-            <span>How Gainz tracks public-site interest without app telemetry.</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="section-shell">
-        <div class="section-kicker">Reference manual</div>
-        <h2>Detailed wiki guides.</h2>
-        <div class="docs-grid">
-          <a href="https://github.com/salexandert/Gainz/wiki/Using-Gainz-From-Import-To-Audit-Packet">
-            <strong>Full Walkthrough</strong>
-            <span>Import, reconcile holdings, review evidence, use guided queue, and export packet.</span>
-          </a>
-          <a href="https://github.com/salexandert/Gainz/blob/main/docs/how-gainz-calculates-basis.md">
-            <strong>How Basis Works</strong>
-            <span>How Gainz links sales to earlier acquisition lots.</span>
-          </a>
-          <a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/current-holdings-reconciliation.md">
-            <strong>Current Holdings</strong>
-            <span>Why declared holdings matter and how to interpret gaps.</span>
-          </a>
-          <a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/crypto-cpa-checklist.md">
-            <strong>What To Give Your CPA</strong>
-            <span>A checklist for handing off CSV reconciliation and packet output.</span>
-          </a>
-          <a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/cash-app-bitcoin-tax-csv.md">
-            <strong>Cash App CSVs</strong>
-            <span>How Cash App Bitcoin rows fit into review and holdings reconciliation.</span>
-          </a>
-          <a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/coinbase-missing-cost-basis.md">
-            <strong>Coinbase Missing Basis</strong>
-            <span>Troubleshooting missing cost basis and transfer questions.</span>
-          </a>
-          <a href="https://github.com/salexandert/Gainz/blob/main/docs/guides/windows-smartscreen.md">
-            <strong>Windows SmartScreen</strong>
-            <span>How to verify the official Windows download when SmartScreen appears.</span>
-          </a>
-          <a href="https://github.com/salexandert/Gainz/wiki/Guides">
-            <strong>All Wiki Guides</strong>
-            <span>The generated guide index in GitHub wiki.</span>
-          </a>
-        </div>
+        <ol>
+          <li><a href="/missing-cost-basis/">Unlinked sales</a>: Find the sale and check which acquisition records are missing.</li>
+          <li><a href="/wrong-crypto-holdings/">Holdings needed</a>: Enter a verified balance or record it as unknown where supported. Don't substitute zero.</li>
+          <li><a href="/crypto-audit-packet/">Readiness review</a>: Check open questions before sharing a draft.</li>
+        </ol>
       </section>
     </main>
+    <script src="/guides/search.js" defer></script>
 
     <footer class="site-footer">
       <div>
-        <strong>Gainz</strong>
-        <span>Public website for cryptogainz.store.</span>
+        <strong>BasisTrace</strong>
+        <span>Public website for basistrace.app.</span>
       </div>
       <nav aria-label="Footer navigation">
         <a href="/">Home</a>

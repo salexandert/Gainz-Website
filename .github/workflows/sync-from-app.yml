@@ -20,6 +20,10 @@ jobs:
       - name: Check out website
         uses: actions/checkout@v4
 
+      - name: Verify stable updates preserve the separate pilot
+        shell: pwsh
+        run: .\scripts\test-release-picker.ps1
+
       - name: Check out Gainz app
         uses: actions/checkout@v4
         with:
@@ -38,6 +42,9 @@ jobs:
           if (Test-Path -LiteralPath .\_gainz_app) {
             Remove-Item -LiteralPath .\_gainz_app -Recurse -Force
           }
+
+      - name: Check local links, screenshots and guide anchors
+        run: python scripts/check_site_links.py
 
       - name: Commit synced website updates
         shell: pwsh
