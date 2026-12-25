@@ -13,6 +13,7 @@
   <meta property="og:site_name" content="BasisTrace.app">
   <meta property="og:image" content="https://basistrace.app/assets/screenshots/gainz-home.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/gainz_logo.png">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/demo/demo.css">
   <script defer src="/demo/demo.js"></script>
@@ -20,62 +21,146 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="/"><img src="/assets/gainz_logo.png" alt="" width="42" height="42">BasisTrace</a>
-    <nav aria-label="Primary navigation"><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></nav>
+    <a class="brand" href="/"><img src="/assets/gainz_logo.png" alt="" width="42" height="42"><span>BasisTrace</span></a>
+    <nav class="compact-nav" aria-label="Primary navigation">
+      <a href="/start-here/">Start Here</a>
+      <a href="/guides/">Guides</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
     <a class="header-download" href="/download/">Download</a>
   </header>
   <main id="main" class="demo-case">
-    <p class="eyebrow">Crypto tax reconciliation / Fictional case</p>
-    <h1>Where did 0.04 BTC go?</h1>
-    <p>No uploads or sign-in. These examples use invented records, not your accounts.</p>
+    <p class="eyebrow">Crypto tax reconciliation / Fictional walkthrough</p>
+    <h1 id="demo-title">From 2 raw CSV questions to 1 clear CPA question</h1>
+    <p class="demo-subtitle">No uploads or sign-in. This interactive example uses invented records for a fictional person (Alex) to show how BasisTrace separates what is resolved from what still needs your CPA.</p>
+
+    <nav class="step-strip" aria-label="Walkthrough steps">
+      <a href="#withdrawal" data-step="0"><span>Step 1</span><strong>Unmatched withdrawal</strong></a>
+      <a href="#compare" data-step="1"><span>Step 2</span><strong>Compare wallet match</strong></a>
+      <a href="#confirmed" data-step="2"><span>Step 3</span><strong>Draft CPA packet</strong></a>
+    </nav>
     <div class="case-progress" aria-hidden="true"></div>
+
     <section id="withdrawal">
-      <h2 tabindex="-1">1. A withdrawal without a destination</h2>
-      <p><strong>2 rows read, 0 parsing problems, 2 open questions.</strong> Cash App shows money leaving, but not who received it. A separate sale is missing its original purchase cost.</p>
+      <h2 tabindex="-1">Step 1: One Cash App CSV leaves 2 open questions</h2>
+      <p><strong>2 rows read, 0 parsing problems, 2 open questions.</strong> The CSV parsed cleanly, but a single Cash App file cannot tell BasisTrace who received a withdrawal or what a sold coin originally cost.</p>
       <dl>
-        <dt>Cash App, row 12</dt><dd>May 4, 2024 at 10:00 UTC &middot; Withdrew 0.04 BTC</dd>
-        <dt>Cash App, row 19</dt><dd>June 8, 2024 &middot; Sold 0.01 BTC for $650</dd>
+        <dt>Question A &middot; Cash App, row 12</dt>
+        <dd><strong>May 4, 2024 (10:00 UTC): Withdrew 0.04 BTC.</strong> Where did it go? A withdrawal alone is not assumed to be a sale.</dd>
+        <dt>Question B &middot; Cash App, row 19</dt>
+        <dd><strong>June 8, 2024: Sold 0.01 BTC for $650.</strong> Missing original purchase cost. BasisTrace never guesses $0 basis.</dd>
       </dl>
-      <p>Start with the wallet history for May 4. A later statement might miss the deposit.</p>
-      <a class="button button-primary" href="#compare">Add simulated wallet export</a>
+      <p>Before guessing where the 0.04 BTC went, add Alex's wallet export for May 4 to see if the other side is already in their records.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#compare">Next: Add simulated wallet export</a>
+      </div>
     </section>
+
     <section id="compare">
-      <h2 tabindex="-1">2. Did the BTC stay in the same hands?</h2>
-      <p>3 rows read. One possible match, not yet confirmed.</p>
+      <h2 tabindex="-1">Step 2: Wallet export added — confirm if Alex owns both accounts</h2>
+      <p><strong>3 rows read across 2 files.</strong> BasisTrace found a deposit with the same amount two minutes later. <strong>Matching amounts are a clue, not proof</strong> — ownership is never decided automatically.</p>
       <dl>
-        <dt>Cash App, row 12</dt><dd>May 4 at 10:00 UTC &middot; Sent 0.04 BTC</dd>
-        <dt>Wallet, row 7</dt><dd>May 4 at 10:02 UTC &middot; Received 0.04 BTC</dd>
+        <dt>Sent &middot; Cash App, row 12</dt>
+        <dd>May 4, 2024 at 10:00 UTC &middot; <strong>Sent 0.04 BTC</strong> &middot; Ref <code>DEMO-42</code></dd>
+        <dt>Received &middot; Wallet, row 7</dt>
+        <dd>May 4, 2024 at 10:02 UTC &middot; <strong>Received 0.04 BTC</strong> &middot; Ref <code>DEMO-42</code></dd>
       </dl>
-      <p>The amounts match two minutes apart. That alone cannot establish ownership.</p>
-      <div>
-        <strong>Wallet evidence</strong>
-        <p>Both entries reference transaction DEMO-42. The account statement lists the same fictional owner, Alex, on both accounts.</p>
+      <div class="evidence-callout">
+        <strong>Supporting evidence you checked:</strong>
+        <p>Both entries share transaction reference <code>DEMO-42</code>, and the wallet statement lists the same fictional owner, Alex, on both accounts.</p>
       </div>
       <div class="hero-actions">
-        <a class="button button-primary" href="#confirmed">I verified both accounts belong to Alex</a>
-        <a class="button button-secondary" href="#unknown">Leave ownership open</a>
+        <a class="button button-primary" href="#confirmed">Confirm: both accounts belong to Alex</a>
+        <a class="button button-secondary" href="#unknown">Leave ownership open (Unsure)</a>
       </div>
-      <a href="#withdrawal">Remove simulated wallet</a>
+      <p class="step-back-link"><a href="#withdrawal">&larr; Back to Step 1 (remove simulated wallet)</a></p>
     </section>
+
     <section id="packet">
-      <h2 tabindex="-1">3. Draft CPA packet / 2024</h2>
-      <div id="confirmed">
-        <h3>Ownership confirmed: 1 open question</h3>
-        <p><strong>Confirmed by the reviewer:</strong> 0.04 BTC moved between Alex's accounts. Cash App row 12 and wallet row 7 share reference DEMO-42. No sale was added.</p>
+      <h2 tabindex="-1">Step 3: Draft 2024 CPA packet — what changed and what remains</h2>
+
+      <div id="confirmed" class="outcome-group">
+        <div class="scorecard" aria-label="Before and after summary">
+          <div>
+            <span class="score-label">Started with (Step 1)</span>
+            <strong>2 open questions</strong>
+            <small>1 withdrawal + 1 sale missing cost</small>
+          </div>
+          <div class="score-resolved">
+            <span class="score-label">Resolved in Step 2</span>
+            <strong>1 own-account transfer</strong>
+            <small>0.04 BTC Cash App &rarr; Wallet (not a sale)</small>
+          </div>
+          <div class="score-open">
+            <span class="score-label">Still open for your CPA</span>
+            <strong>1 remaining question</strong>
+            <small>0.01 BTC sale missing purchase cost</small>
+          </div>
+        </div>
+
+        <p class="outcome-recap">
+          <strong>What just happened:</strong> In Step 1, Alex's Cash App CSV had two separate unanswered items (a <code>0.04 BTC</code> withdrawal on May 4 and a <code>0.01 BTC</code> sale on June 8). In Step 2, you confirmed that the May 4 withdrawal went to Alex's own wallet — so only the June 8 sale remains open in the draft packet below.
+        </p>
+
+        <article class="packet-card packet-card-resolved">
+          <div class="card-badge badge-resolved">Resolved &middot; Not a taxable sale</div>
+          <h3>Question A (closed): 0.04 BTC moved between Alex's own accounts</h3>
+          <p><strong>Confirmed by reviewer:</strong> Cash App row 12 (<code>Sent 0.04 BTC</code>, May 4) and Wallet row 7 (<code>Received 0.04 BTC</code>, May 4) share reference <code>DEMO-42</code> and belong to Alex. Recorded as an own-account transfer — no sale was added, and this decision stays reversible in revision history.</p>
+        </article>
+
+        <article class="packet-card packet-card-open">
+          <div class="card-badge badge-open">Still open &middot; 1 question for your CPA</div>
+          <h3>Question B (open): What did Alex pay for the 0.01 BTC sold on June 8?</h3>
+          <p><strong>Why this is still open:</strong> Confirming the May 4 wallet transfer did not supply the original purchase history for a separate June 8 sale. Cash App row 19 shows <strong>$650 in sale proceeds</strong>, not what Alex originally paid.</p>
+          <p><strong>Next step for Alex / CPA:</strong> Check for the original trade confirmation, email receipt, or earlier exchange statement. BasisTrace keeps cost basis honest as <em>unknown</em> — <strong>no $0 basis was assumed</strong>.</p>
+        </article>
       </div>
-      <div id="unknown">
-        <h3>Ownership unconfirmed: 2 open questions</h3>
-        <p><strong>Destination unknown:</strong> Do Cash App row 12 and wallet row 7 represent a transfer between accounts Alex owned? Verify the account statements before classifying the withdrawal.</p>
+
+      <div id="unknown" class="outcome-group">
+        <div class="scorecard" aria-label="Before and after summary">
+          <div>
+            <span class="score-label">Started with (Step 1)</span>
+            <strong>2 open questions</strong>
+            <small>1 withdrawal + 1 sale missing cost</small>
+          </div>
+          <div>
+            <span class="score-label">Recorded in Step 2</span>
+            <strong>Ownership left open</strong>
+            <small>No guess made on 0.04 BTC destination</small>
+          </div>
+          <div class="score-open">
+            <span class="score-label">Still open for your CPA</span>
+            <strong>2 remaining questions</strong>
+            <small>Both flagged with exact source rows</small>
+          </div>
+        </div>
+
+        <p class="outcome-recap">
+          <strong>What just happened:</strong> You chose to leave ownership unconfirmed rather than guess. BasisTrace saves a retrieval task and puts both open questions clearly on page 1 of the draft CPA packet.
+        </p>
+
+        <article class="packet-card packet-card-open">
+          <div class="card-badge badge-open">Still open &middot; Question 1 of 2</div>
+          <h3>Question A (open): Did Alex own the wallet that received 0.04 BTC on May 4?</h3>
+          <p><strong>Destination unconfirmed:</strong> Cash App row 12 (<code>Sent 0.04 BTC</code>) and Wallet row 7 (<code>Received 0.04 BTC</code>) match two minutes apart, but ownership was not confirmed. Verify both account statements before classifying the withdrawal.</p>
+        </article>
+
+        <article class="packet-card packet-card-open">
+          <div class="card-badge badge-open">Still open &middot; Question 2 of 2</div>
+          <h3>Question B (open): What did Alex pay for the 0.01 BTC sold on June 8?</h3>
+          <p><strong>Purchase cost unknown:</strong> Cash App row 19 shows <strong>$650 in proceeds</strong>, not the original purchase cost. Look for the original trade confirmation or earlier exchange statement. <strong>No $0 basis was assumed.</strong></p>
+        </article>
       </div>
-      <p><strong>Purchase cost unknown:</strong> What did Alex pay for the 0.01 BTC sold on June 8? Cash App row 19 shows $650 in proceeds, not the purchase cost. Look for the original trade confirmation. No zero basis was assumed.</p>
-      <p>This is a simulated summary, not a filing result. The full sample packet uses a separate example.</p>
+
+      <p class="demo-footnote">This is a simulated 2024 summary, not a filing result or tax advice. The downloadable sample packet uses a separate partial-basis example.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="/sample-packet/">Explore the sample packet</a>
-        <a class="button button-secondary" href="#compare">Review the decision</a>
+        <a class="button button-primary" href="/sample-packet/">Explore the full sample packet</a>
+        <a class="button button-secondary" href="#compare">&larr; Back to Step 2 (review the 0.04 BTC decision)</a>
       </div>
-      <a href="#withdrawal">Start over</a>
+      <p class="step-back-link"><a href="#withdrawal">Start over from Step 1</a> &middot; <a href="/download/">Download BasisTrace for your own records</a></p>
     </section>
-    <aside>Real records stay in the desktop workflow. A synced folder may copy files to cloud storage. <a href="/privacy/">Review privacy settings</a>.</aside>
+
+    <aside>Real records stay in the local desktop app on your computer. A synced folder (such as OneDrive or iCloud) may copy files to cloud storage. <a href="/privacy/">Review privacy settings</a>.</aside>
   </main>
 </body>
 </html>

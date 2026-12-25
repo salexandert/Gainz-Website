@@ -25,12 +25,18 @@
         <img src="/assets/gainz_logo.png" alt="" width="42" height="42">
         <span>BasisTrace</span>
       </a>
-      <nav aria-label="Primary navigation">
+      <nav class="compact-nav" aria-label="Primary navigation">
         <a href="/start-here/">Start Here</a>
         <a href="/start-here/#get-help">Get help</a>
-        <a href="/sample-packet/">Sample Packet</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="https://github.com/salexandert/BasisTrace/wiki">Wiki</a>
+        <details>
+          <summary>More</summary>
+          <div>
+            <a href="/demo/">Browser Demo</a>
+            <a href="/sample-packet/">Sample Packet</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="https://github.com/salexandert/BasisTrace/wiki">Wiki</a>
+          </div>
+        </details>
       </nav>
       <a class="header-download" href="/download/">Download</a>
     </header>
@@ -41,7 +47,7 @@
         <h1>What do you need help with?</h1>
         <div class="guide-paths">
           <div><h2>I haven't installed the app yet.</h2><a href="/download/">Download the app</a><br><a href="/download/#smartscreen">Why am I seeing a SmartScreen warning?</a></div>
-          <div><h2>I want to see what I'll get.</h2><a href="/sample-packet/">Explore the sample packet</a><p>See what a CPA receives using fictional records.</p></div>
+          <div><h2>I want to see what I'll get.</h2><a href="/sample-packet/">Explore the sample packet</a> or <a href="/demo/">try the browser demo</a>.<p>See what a CPA receives using fictional records.</p></div>
           <div><h2>Something looks wrong after import.</h2><a href="/missing-cost-basis/">Missing cost basis</a> for sales without purchase history.<br><a href="/wrong-crypto-holdings/">Wrong holdings</a> for a balance mismatch.</div>
         </div>
       </section>
@@ -87,10 +93,14 @@
           <div><a href="/cash-app-bitcoin-csv/">What the export contains</a> <small>Overview · ~1 min</small>
           <br><a href="https://github.com/salexandert/BasisTrace/blob/main/docs/guides/cash-app-bitcoin-tax-csv.md">Check a withdrawal against incoming transfers</a> <small>GitHub guide</small></div>
         </article>
-        <article id="coinbase-gdax-missing-basis" data-topics="Coinbase" data-keywords="coinbase pro send withdrawals">
-          <h3>Coinbase / GDAX missing basis</h3>
+        <article id="coinbase-gdax-missing-basis" data-topics="Coinbase" data-keywords="coinbase pro gdax wallet migration duplicate detection send withdrawals">
+          <h3>Coinbase / GDAX missing basis &amp; wallet migration</h3>
           <div><a href="/coinbase-gdax-missing-basis/">Why purchase history may be missing</a> <small>Overview · ~1 min</small>
-          <br><a href="https://github.com/salexandert/BasisTrace/blob/main/docs/guides/coinbase-missing-cost-basis.md">Compare Coinbase activity with older GDAX fills</a> <small>GitHub guide</small></div>
+          <br><a href="https://github.com/salexandert/BasisTrace/blob/main/docs/guides/gdax-wallet-migration-recovery.md">Walk through a GDAX export and wallet migration (6 steps)</a> <small>GitHub guide</small></div>
+        </article>
+        <article id="tax-milestones" data-topics="CPA handoff Setup" data-keywords="estimated payments april extension october notice response january intake calendar">
+          <h3>Tax milestones &amp; prep calendar</h3>
+          <div><a href="https://github.com/salexandert/BasisTrace/blob/main/docs/guides/crypto-tax-milestones.md">Estimated payments, spring extensions, autumn filing, and notice prep</a> <small>GitHub guide · ~3 min</small></div>
         </article>
         <article id="1099-da-reconciliation" data-topics="CPA handoff" data-keywords="1099da form 8949">
           <h3>1099-DA reconciliation</h3>
@@ -105,9 +115,10 @@
           <h3>Sample packet</h3>
           <div><a href="/sample-packet/">Inspect fictional records and a finished draft</a> <small>Overview · ~3 min</small></div>
         </article>
-        <article id="privacy" data-topics="Privacy" data-keywords="onedrive icloud uploads">
-          <h3>Privacy</h3>
-          <div><a href="/privacy/">Understand local storage and synced folders</a> <small>Overview · ~3 min</small></div>
+        <article id="privacy" data-topics="Privacy Setup" data-keywords="onedrive icloud uploads usb removable media offline disconnected air gap">
+          <h3>Privacy &amp; fully offline removable media</h3>
+          <div><a href="/privacy/">Understand local storage and synced folders</a> <small>Overview · ~3 min</small>
+          <br><a href="https://github.com/salexandert/BasisTrace/blob/main/docs/guides/fully-offline-removable-media.md">Run fully offline with removable media (5 steps)</a> <small>GitHub guide</small></div>
         </article>
         <article id="offline-crypto-tax-software" data-topics="Privacy" data-keywords="data network">
           <h3>Working offline</h3>

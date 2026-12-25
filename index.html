@@ -74,7 +74,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Private, offline crypto tax reconciliation</p>
           <h1>BasisTrace</h1>
-          <p class="hero-lede">Trace missing cost basis across exchange exports, flag uncertain transfers and prepare a review packet for your CPA. Your records stay on your computer.</p>
+          <p class="hero-lede"><strong>Bring your CPA a list of open questions, not a pile of CSVs.</strong> Trace missing cost basis across exchange exports, flag uncertain transfers locally, and prepare an evidence-backed draft packet. Your records stay on your computer.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="/download/">Download BasisTrace</a>
             <a class="button button-secondary" href="/demo/">Try the browser demo</a>
@@ -91,7 +91,7 @@
         <div class="section-kicker">Missing basis example</div>
         <h2>You sold 0.5 BTC. Your records explain only 0.2 BTC.</h2>
         <p class="hero-lede">The remaining 0.3 BTC needs an earlier purchase or other acquisition record. Import the missing file or leave a question for your CPA. A draft packet keeps the gap visible without inventing a purchase price.</p>
-        <a href="/start-here/">Try the demo with synthetic records</a>
+        <p><a href="/demo/">Walk through the browser demo (synthetic records)</a> &middot; <a href="/demo/#confirmed">Jump to the confirmed transfer &amp; CPA packet preview</a></p>
       </section>
 
       <section id="workflow" class="section-shell">
@@ -137,10 +137,10 @@
           <article>
             <h3>What the sample includes</h3>
             <ul>
-              <li><code>README_FIRST.md</code> and <code>PACKET_STATUS.md</code></li>
-              <li><code>FOR_CPAS.md</code> and <code>CPA_HANDOFF.md</code></li>
-              <li><code>PRIVACY_AND_EVIDENCE_HANDLING.md</code></li>
-              <li>Form 8949-style totals, holdings reconciliation, source files, and hashes</li>
+              <li><code>README_FIRST.md</code> (one-page "What Still Needs Judgment" cover) and <code>PACKET_STATUS.md</code></li>
+              <li><code>CPA_REVIEW_BRIEF.md</code>, <code>FOR_CPAS.md</code>, and <code>CPA_HANDOFF.md</code></li>
+              <li><code>01_reports/revision_history.csv</code> and <code>01_reports/holdings_reconciliation.csv</code> (dated, unknown, and confirmed-zero balances separated)</li>
+              <li>Form 8949-style totals, source-row work order, copied vs. reference-only manifest, and hashes</li>
             </ul>
           </article>
           <article>
@@ -312,15 +312,16 @@
 
       <section class="section-shell">
         <div class="section-kicker">Fit</div>
-        <h2>Who BasisTrace is for.</h2>
+        <h2>Who BasisTrace is for (and honest limits).</h2>
+        <p class="section-intro">BasisTrace fits <strong>before or alongside</strong> hosted tax software and professional review. It cannot reconstruct missing ownership from blockchain activity alone and does not file tax returns.</p>
         <div class="docs-grid fit-grid">
           <a href="/start-here/">
             <strong>Good fit</strong>
-            <span>Historical CSVs, missing basis, current holdings gaps, evidence inventory, privacy-sensitive review, and CPA handoff.</span>
+            <span>Historical GDAX, Coinbase Pro, Cash App, and wallet CSVs, missing basis, transfer mismatches, privacy-sensitive review, and CPA handoff.</span>
           </a>
           <a href="/guides/">
             <strong>Not the goal</strong>
-            <span>One-click exchange sync, hosted filing, tax advice, or replacing a qualified professional review.</span>
+            <span>One-click exchange sync, guessing ownership from on-chain data alone, hosted filing, tax advice, or replacing a qualified professional review.</span>
           </a>
         </div>
       </section>

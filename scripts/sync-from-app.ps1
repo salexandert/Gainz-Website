@@ -1,5 +1,5 @@
 param(
-    [string]$AppRepoPath = "..\Gainz"
+    [string]$AppRepoPath = "..\BasisTrace"
 )
 
 $ErrorActionPreference = "Stop"
