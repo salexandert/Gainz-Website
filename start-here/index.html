@@ -23,30 +23,23 @@
         <img src="/assets/gainz_logo.png" alt="" width="42" height="42">
         <span>BasisTrace</span>
       </a>
-      <nav aria-label="Primary navigation">
-        <a href="/download/">Download</a>
-        <a href="/sample-packet/">Sample Packet</a>
-        <a href="/guides/">Guides</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="https://github.com/salexandert/BasisTrace/wiki">Wiki</a>
+      <nav class="compact-nav" aria-label="Primary navigation">
+        <a href="/start-here/">Start Here</a>
+        <a href="/start-here/#get-help">Get help</a>
+        <details>
+          <summary>More</summary>
+          <div>
+            <a href="/demo/">Browser Demo</a>
+            <a href="/sample-packet/">Sample Packet</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="https://github.com/salexandert/BasisTrace/wiki">Wiki</a>
+          </div>
+        </details>
       </nav>
       <a class="header-download" href="/download/">Download</a>
     </header>
 
     <main id="main">
-      <section class="section-shell" id="get-help" aria-labelledby="help-title">
-        <h2 id="help-title">Get technical help</h2>
-        <details>
-          <summary>Why did a clean import preview produce hundreds of questions?</summary>
-          <p>A clean preview means the file had zero parsing problems. It does not tell BasisTrace who owned the other account. Add your other exchange and wallet files (individually or via <strong>Choose folder</strong>) before reviewing movements. A matching amount alone is a clue, not proof that you owned both accounts.</p>
-        </details>
-        <ul>
-          <li><a href="/download/">Installation and checksum instructions</a> for Windows and macOS.</li>
-          <li>Inside BasisTrace, open <strong>Get help</strong> for a redacted diagnostic summary (version, parser, counts, error code only) or <strong>Privacy Mode &rarr; Safe Synthetic Support Fixture Generator</strong> to create a synthetic CSV locally without editing real records by hand.</li>
-          <li><a href="https://github.com/salexandert/BasisTrace/issues/new?template=parser_request.yml">Report an import or CSV problem (public GitHub issue)</a> with invented rows only. Never attach your original export.</li>
-          <li><a href="/user-walkthrough/">Follow the reconciliation walkthrough</a> or <a href="https://github.com/salexandert/BasisTrace/issues/new?template=bug_report.yml">report a workflow problem (public GitHub issue)</a>. Include the version and expected result, not private balances or documents.</li>
-        </ul>
-      </section>
       <section class="hero start-hero">
         <div class="hero-copy">
           <p class="eyebrow">First-time path</p>
@@ -121,6 +114,20 @@
         </div>
       </section>
 
+      <section class="section-shell" id="get-help" aria-labelledby="help-title">
+        <h2 id="help-title">Get technical help</h2>
+        <details>
+          <summary>Why did a clean import preview produce hundreds of questions?</summary>
+          <p>A clean preview means the file had zero parsing problems. It does not tell BasisTrace who owned the other account. Add your other exchange and wallet files (individually or via <strong>Choose folder</strong>) before reviewing movements. A matching amount alone is a clue, not proof that you owned both accounts.</p>
+        </details>
+        <ul>
+          <li><a href="/download/">Installation and checksum instructions</a> for Windows and macOS.</li>
+          <li>Inside BasisTrace, open <strong>Get help</strong> for a redacted diagnostic summary (version, parser, counts, error code only) or <strong>Privacy Mode &rarr; Safe Synthetic Support Fixture Generator</strong> to create a synthetic CSV locally without editing real records by hand.</li>
+          <li><a href="https://github.com/salexandert/BasisTrace/issues/new?template=parser_request.yml">Report an import or CSV problem (public GitHub issue)</a> with invented rows only. Never attach your original export. GitHub sign-in is required; read the synthetic-row rules in <a href="https://github.com/salexandert/BasisTrace/blob/main/SUPPORT.md">SUPPORT.md</a> first.</li>
+          <li><a href="/user-walkthrough/">Follow the reconciliation walkthrough</a> or <a href="https://github.com/salexandert/BasisTrace/issues/new?template=bug_report.yml">report a workflow problem (public GitHub issue)</a>. Include the version and expected result, not private balances or documents. GitHub sign-in is required; read the synthetic-row rules in <a href="https://github.com/salexandert/BasisTrace/blob/main/SUPPORT.md">SUPPORT.md</a> first.</li>
+        </ul>
+      </section>
+
       <section class="callout-panel">
         <h2>Use the wiki when you want the full manual.</h2>
         <p>
@@ -137,13 +144,17 @@
     <footer class="site-footer">
       <div>
         <strong>BasisTrace</strong>
-        <span>Public website for basistrace.app.</span>
+        <span>Private offline crypto tax reconciliation.</span>
       </div>
       <nav aria-label="Footer navigation">
         <a href="/">Home</a>
+        <a href="/start-here/">Start Here</a>
+        <a href="/guides/">Guides</a>
         <a href="/download/">Download</a>
         <a href="/privacy/">Privacy</a>
-        <a href="/sample-packet/">Sample Packet</a>
+        <a href="/analytics/">Analytics</a>
+        <a href="https://github.com/salexandert/BasisTrace/wiki">Wiki</a>
+        <a href="/donations/">Support BasisTrace</a>
       </nav>
     </footer>
   </body>

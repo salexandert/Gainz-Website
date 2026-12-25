@@ -29,10 +29,10 @@
         <details>
           <summary>More</summary>
           <div>
-        <a href="/sample-packet/">Sample Packet</a>
-        <a href="/guides/">Guides</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="https://github.com/salexandert/BasisTrace/wiki">Wiki</a>
+            <a href="/demo/">Browser Demo</a>
+            <a href="/sample-packet/">Sample Packet</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="https://github.com/salexandert/BasisTrace/wiki">Wiki</a>
           </div>
         </details>
       </nav>
@@ -67,7 +67,11 @@
               <details>
                 <summary>Verify SHA-256</summary>
                 <p>In the ZIP folder, run this in PowerShell and compare the result with the checksum file above.</p>
-                <pre><code>Get-FileHash .\Gainz-Windows-v0.2.51.zip -Algorithm SHA256</code></pre>
+                <div class="command-copy-row">
+                  <pre><code>Get-FileHash .\Gainz-Windows-v0.2.51.zip -Algorithm SHA256</code></pre>
+                  <button class="button button-secondary copy-command" type="button" hidden>Copy command</button>
+                  <span class="copy-status" role="status" aria-live="polite"></span>
+                </div>
               </details>
             </article>
             <article class="release-card">
@@ -80,7 +84,11 @@
               <details>
                 <summary>Verify SHA-256</summary>
                 <p>In the ZIP folder, run this in Terminal and compare the result with the checksum file above.</p>
-                <pre><code>shasum -a 256 Gainz-macOS-v0.2.51.zip</code></pre>
+                <div class="command-copy-row">
+                  <pre><code>shasum -a 256 Gainz-macOS-v0.2.51.zip</code></pre>
+                  <button class="button button-secondary copy-command" type="button" hidden>Copy command</button>
+                  <span class="copy-status" role="status" aria-live="polite"></span>
+                </div>
               </details>
             </article>
           </div>
@@ -103,7 +111,11 @@
               <details>
                 <summary>Verify SHA-256</summary>
                 <p>In the ZIP folder, run this in PowerShell and compare the result with the checksum file above.</p>
-                <pre><code>Get-FileHash .\Gainz-Windows-v0.2.52.zip -Algorithm SHA256</code></pre>
+                <div class="command-copy-row">
+                  <pre><code>Get-FileHash .\Gainz-Windows-v0.2.52.zip -Algorithm SHA256</code></pre>
+                  <button class="button button-secondary copy-command" type="button" hidden>Copy command</button>
+                  <span class="copy-status" role="status" aria-live="polite"></span>
+                </div>
               </details>
             </article>
             <article class="release-card">
@@ -116,7 +128,11 @@
               <details>
                 <summary>Verify SHA-256</summary>
                 <p>In the ZIP folder, run this in Terminal and compare the result with the checksum file above.</p>
-                <pre><code>shasum -a 256 Gainz-macOS-v0.2.52.zip</code></pre>
+                <div class="command-copy-row">
+                  <pre><code>shasum -a 256 Gainz-macOS-v0.2.52.zip</code></pre>
+                  <button class="button button-secondary copy-command" type="button" hidden>Copy command</button>
+                  <span class="copy-status" role="status" aria-live="polite"></span>
+                </div>
               </details>
             </article>
           </div>
@@ -144,16 +160,22 @@
       <p class="section-intro">BasisTrace is free to use. After trying it, you can <a href="/donations/">support development with an optional donation</a>.</p>
     </main>
 
+    <script src="/download/copy.js" defer></script>
+
     <footer class="site-footer">
       <div>
         <strong>BasisTrace</strong>
-        <span>Public website for basistrace.app.</span>
+        <span>Private offline crypto tax reconciliation.</span>
       </div>
       <nav aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/start-here/">Start Here</a>
+        <a href="/guides/">Guides</a>
+        <a href="/download/">Download</a>
         <a href="/privacy/">Privacy</a>
-        <a href="https://github.com/salexandert/BasisTrace/releases/latest">Release</a>
+        <a href="/analytics/">Analytics</a>
+        <a href="https://github.com/salexandert/BasisTrace/wiki">Wiki</a>
+        <a href="/donations/">Support BasisTrace</a>
       </nav>
     </footer>
   </body>
