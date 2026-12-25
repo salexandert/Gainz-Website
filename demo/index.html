@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto tax reconciliation demo | BasisTrace.app</title>
+  <meta name="description" content="Follow a fictional BTC withdrawal from Cash App to a wallet and see what your CPA still needs. No sign-in or upload.">
+  <link rel="canonical" href="https://basistrace.app/demo/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/demo/demo.css">
+  <script defer src="/demo/demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/assets/gainz_logo.png" alt="" width="42" height="42">BasisTrace</a>
+    <nav aria-label="Primary navigation"><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a></nav>
+    <a class="header-download" href="/download/">Download</a>
+  </header>
+  <main id="main" class="demo-case">
+    <p class="eyebrow">Crypto tax reconciliation / Fictional case</p>
+    <h1>Where did 0.04 BTC go?</h1>
+    <p>No uploads or sign-in. These examples use invented records, not your accounts.</p>
+    <div class="case-progress" aria-hidden="true"></div>
+    <section id="withdrawal">
+      <h2 tabindex="-1">1. A withdrawal without a destination</h2>
+      <p><strong>2 rows read, 0 parsing problems, 2 open questions.</strong> Cash App shows money leaving, but not who received it. A separate sale is missing its original purchase cost.</p>
+      <dl>
+        <dt>Cash App, row 12</dt><dd>May 4, 2024 at 10:00 UTC &middot; Withdrew 0.04 BTC</dd>
+        <dt>Cash App, row 19</dt><dd>June 8, 2024 &middot; Sold 0.01 BTC for $650</dd>
+      </dl>
+      <p>Start with the wallet history for May 4. A later statement might miss the deposit.</p>
+      <a class="button button-primary" href="#compare">Add simulated wallet export</a>
+    </section>
+    <section id="compare">
+      <h2 tabindex="-1">2. Did the BTC stay in the same hands?</h2>
+      <p>3 rows read. One possible match, not yet confirmed.</p>
+      <dl>
+        <dt>Cash App, row 12</dt><dd>May 4 at 10:00 UTC &middot; Sent 0.04 BTC</dd>
+        <dt>Wallet, row 7</dt><dd>May 4 at 10:02 UTC &middot; Received 0.04 BTC</dd>
+      </dl>
+      <p>The amounts match two minutes apart. That alone cannot establish ownership.</p>
+      <div>
+        <strong>Wallet evidence</strong>
+        <p>Both entries reference transaction DEMO-42. The account statement lists the same fictional owner, Alex, on both accounts.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#confirmed">I verified both accounts belong to Alex</a>
+        <a class="button button-secondary" href="#unknown">Leave ownership open</a>
+      </div>
+      <a href="#withdrawal">Remove simulated wallet</a>
+    </section>
+    <section id="packet">
+      <h2 tabindex="-1">3. Draft CPA packet / 2024</h2>
+      <div id="confirmed">
+        <h3>Ownership confirmed: 1 open question</h3>
+        <p><strong>Confirmed by the reviewer:</strong> 0.04 BTC moved between Alex's accounts. Cash App row 12 and wallet row 7 share reference DEMO-42. No sale was added.</p>
+      </div>
+      <div id="unknown">
+        <h3>Ownership unconfirmed: 2 open questions</h3>
+        <p><strong>Destination unknown:</strong> Do Cash App row 12 and wallet row 7 represent a transfer between accounts Alex owned? Verify the account statements before classifying the withdrawal.</p>
+      </div>
+      <p><strong>Purchase cost unknown:</strong> What did Alex pay for the 0.01 BTC sold on June 8? Cash App row 19 shows $650 in proceeds, not the purchase cost. Look for the original trade confirmation. No zero basis was assumed.</p>
+      <p>This is a simulated summary, not a filing result. The full sample packet uses a separate example.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/sample-packet/">Explore the sample packet</a>
+        <a class="button button-secondary" href="#compare">Review the decision</a>
+      </div>
+      <a href="#withdrawal">Start over</a>
+    </section>
+    <aside>Real records stay in the desktop workflow. A synced folder may copy files to cloud storage. <a href="/privacy/">Review privacy settings</a>.</aside>
+  </main>
+</body>
+</html>

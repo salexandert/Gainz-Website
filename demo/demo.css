@@ -1,0 +1,21 @@
+.demo-case {width: min(760px, 90%); margin: 3rem auto; overflow-wrap: anywhere;}
+.demo-case h1 {font-size: 2.6rem; line-height: 1.15; margin: .5rem 0;}
+.demo-case h2 {font-size: 1.6rem; line-height: 1.25; scroll-margin-top: 7rem;}
+.demo-case p, .demo-case dl {line-height: 1.6; margin: 1rem 0;}
+.case-progress {height: 5px; background: #e5ecea; margin: 2rem 0;}
+.case-progress::before {content: ""; display: block; width: var(--progress, 100%); height: 100%; background: #08775e;}
+.demo-case dl {display: grid; grid-template-columns: auto 1fr; gap: .75rem 1.5rem; background: #eff7f4; padding: 1rem;}
+.demo-case dt {font-weight: 700;}
+.demo-case [hidden] {display: none;}
+.demo-case :target {scroll-margin-top: 7rem;}
+#confirmed:target ~ #unknown {display: none;}
+#packet:has(#unknown:target) #confirmed {display: none;}
+.demo-case dd {margin: 0;}
+.demo-case .hero-actions {margin: 1.5rem 0;}
+.demo-case .button {white-space: normal; text-align: center; height: auto;}
+.demo-case aside {margin-top: 2rem; border-top: 1px solid #ccd9d6; padding-top: 1rem; line-height: 1.6;}
+@media (max-width: 560px) {
+  .demo-case h1 {font-size: 2rem;}
+  .demo-case dl {grid-template-columns: 1fr; gap: .25rem;}
+  .demo-case dd + dt {margin-top: .75rem;}
+}
