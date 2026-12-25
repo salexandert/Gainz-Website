@@ -140,13 +140,17 @@ $sampleZipPath = Join-Path $downloadDestination "gainz-synthetic-audit-packet-sa
 if (Test-Path -LiteralPath $sampleZipPath) {
     $sampleHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $sampleZipPath).Hash.ToLowerInvariant()
     $sampleGeneratedDate = $null
+    $sampleVersion = $version
     if (Test-Path -LiteralPath $sampleMetadataSource) {
         $sampleMetadata = Get-Content -LiteralPath $sampleMetadataSource -Raw | ConvertFrom-Json
         if ($sampleMetadata.sha256 -and $sampleMetadata.sha256.ToLowerInvariant() -ne $sampleHash) {
             throw "Synthetic sample metadata checksum does not match the ZIP."
         }
-        if ($sampleMetadata.version -and $sampleMetadata.version -ne $version) {
-            throw "Synthetic sample metadata version $($sampleMetadata.version) does not match Gainz $version."
+        if ($sampleMetadata.version) {
+            if (-not $sampleMetadata.sha256 -or $sampleMetadata.version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+                throw "Versioned sample requires a valid version and matching checksum."
+            }
+            $sampleVersion = $sampleMetadata.version
         }
         if ($sampleMetadata.generated_date) {
             $sampleGeneratedDate = [datetime]::ParseExact(
@@ -158,6 +162,7 @@ if (Test-Path -LiteralPath $sampleZipPath) {
     }
     Update-WebsiteFile -RelativePath "sample-packet\index.html" -Updater {
         param($text)
+        $text = $text -replace '(?:BasisTrace|Gainz) \d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)? format', "BasisTrace $sampleVersion format"
         $updated = [regex]::Replace($text, '(<span>SHA-256</span>\s*<code>)[0-9a-fA-F]{64}(</code>)', {
             param($match)
             $match.Groups[1].Value + $sampleHash + $match.Groups[2].Value
