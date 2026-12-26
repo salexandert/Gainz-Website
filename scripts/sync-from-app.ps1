@@ -133,15 +133,33 @@ foreach ($htmlFile in $htmlFiles) {
         param($text)
         $updated = Update-VersionText -Text $text
         if ($htmlFile -eq "download\index.html") {
+            $packagePrefix = if ([version]($version.Split('-')[0]) -ge [version]'0.2.52') { 'BasisTrace' } else { 'Gainz' }
+            $exeName = "$packagePrefix.exe"
+            $appName = "$packagePrefix.app"
+            # Keep metadata description in sync with the new stable version.
+            $updated = [regex]::Replace($updated, '(Compare stable\s+)\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', {
+                param($match)
+                $match.Groups[1].Value + $version
+            })
             # Only update the stable panel. Pilot filenames and older advisories stay pinned.
             $updated = [regex]::Replace($updated, '(?s)<label id="stable-label".*?</label>|<section class="release-options stable".*?</section>', {
                 param($match)
-                $match.Value -replace '\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', $version
+                $section = $match.Value
+                $section = $section -replace '\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', $version
+                $section = [regex]::Replace($section, '(?:Gainz|BasisTrace)-(Windows|macOS)-v[^"<>\s]+?(\.zip(?:\.sha256)?)', {
+                    param($m)
+                    "$packagePrefix-$($m.Groups[1].Value)-v$version$($m.Groups[2].Value)"
+                })
+                $section = [regex]::Replace($section, '<code>(?:Gainz|BasisTrace)\.exe</code>', "<code>$exeName</code>")
+                $section = [regex]::Replace($section, '<code>(?:Gainz|BasisTrace)\.app</code>', "<code>$appName</code>")
+                # Remove any stale inline SHA-256 digest when stable version changes; the .sha256 link remains authoritative.
+                $section = [regex]::Replace($section, '\r?\n[ \t]*<p class="sha256-digest">.*?</p>', '')
+                $section
             })
             $updated = $updated -replace 'BasisTrace/blob/v[\d.]+/docs/user-walkthrough.md', "BasisTrace/blob/v$version/docs/user-walkthrough.md"
-            $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/BasisTrace/releases/download/)v[^/"]+/(Gainz-(?:Windows|macOS))-v[^"]+?(\.zip(?:\.sha256)?)"', {
+            $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/BasisTrace/releases/download/)v[^/"]+/(?:Gainz|BasisTrace)-(Windows|macOS)-v[^"]+?(\.zip(?:\.sha256)?)"', {
                 param($match)
-                "$($match.Groups[1].Value)v$version/$($match.Groups[2].Value)-v$version$($match.Groups[3].Value)`""
+                "$($match.Groups[1].Value)v$version/$packagePrefix-$($match.Groups[2].Value)-v$version$($match.Groups[3].Value)`""
             })
             $updated = [regex]::Replace($updated, '(https://github\.com/salexandert/BasisTrace/releases/tag/)v[^"]+"', {
                 param($match)
