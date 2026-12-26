@@ -899,3 +899,8 @@ pre {
     font-size: clamp(1.85rem, 7.2vw, 2.35rem);
   }
 }
+
+.sha256-digest code {
+  word-break: break-all;
+  font-size: 0.85rem;
+}
