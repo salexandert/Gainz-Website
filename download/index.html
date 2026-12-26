@@ -119,8 +119,8 @@
       <p><strong>Private, offline crypto tax reconciliation.</strong> Bring your exchange and wallet records together, investigate missing history, and prepare a draft for your tax professional.</p>
       <p><strong>BasisTrace was previously called Gainz.</strong> Older Gainz releases (0.2.51 and earlier) keep their original filenames and checksums on GitHub; BasisTrace packages open existing Gainz saves cleanly without re-importing. Want to preview first? <a href="/demo/">Try the zero-install browser demo (synthetic data only)</a>.</p>
       <aside class="import-advisory" aria-label="Import advisory">
-        <strong>Upgrading from 0.2.51?</strong> BasisTrace 0.2.54 could mistake Coinbase sends for sales and skip distinct Cash App buys as duplicates.
-        Back up your save and original files first. For a fresh comparison, unzip the newer release into a separate folder, start with an empty save and compare imported rows with your originals. Keep your existing save unchanged.
+        <strong>Upgrading from 0.2.51 or earlier?</strong> Releases 0.2.51 and earlier could mistake Coinbase sends for sales and skip distinct Cash App buys as duplicates (fixed in 0.2.52+).
+        Back up your save and original files first; unzip the newer release into a separate folder, start with an empty save, and compare imported rows against your originals before replacing an older save.
       </aside>
       <fieldset class="release-picker">
         <legend>Choose a release</legend>
@@ -147,6 +147,7 @@
                   <button class="button button-secondary copy-command" type="button" hidden>Copy command</button>
                   <span class="copy-status" role="status" aria-live="polite"></span>
                 </div>
+                <p class="sha256-digest">Expected SHA-256: <code>6ca8013c5cb1bea36529f7c4ee57f296c79e242ebdc0a486832a7a30860edbce</code></p>
               </details>
             </article>
             <article class="release-card">
@@ -164,6 +165,7 @@
                   <button class="button button-secondary copy-command" type="button" hidden>Copy command</button>
                   <span class="copy-status" role="status" aria-live="polite"></span>
                 </div>
+                <p class="sha256-digest">Expected SHA-256: <code>f663cdcefd8ed82de1989833b31f536573a2b814505204b139a38c1cfee528eb</code></p>
               </details>
             </article>
           </div>

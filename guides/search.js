@@ -9,9 +9,11 @@
   let selected = '';
   // A pasted warning may contain arbitrary filenames, dates and asset quantities.
   const warnings = [
-    ['missing-cost-basis', /\bunlinked sales?\b|\bmissing (?:acquisition |cost )?basis\b|\bneeds? earlier acquisition|\black(?:s)? complete acquisition support/],
-    ['wrong-crypto-holdings', /\bholdings needed\b|\b(?:holdings|balance) mismatch\b/],
-    ['cash-app-bitcoin-csv', /\b0 usd spot price\b|\bwhere did this withdrawal go\b/],
+    ['missing-cost-basis', /\bunlinked sales?\b|\bmissing (?:acquisition |cost )?basis\b|\bneeds? earlier acquisition|\black(?:s)? complete acquisition support|\breward|\bstaking|\bairdrop|\bfork/],
+    ['wrong-crypto-holdings', /\bholdings needed\b|\b(?:holdings|balance) mismatch\b|\bunknown date\b|\bunknown holdings?\b|\bledger\b/],
+    ['cash-app-bitcoin-csv', /\b0 usd spot price\b|\bwhere did this withdrawal go\b|\bhundreds of questions\b|\bclean preview\b|\balready imported\b/],
+    ['coinbase-gdax-missing-basis', /\bcoinbase sends?\b|\bledger(?:\s+live)?\b|\balready imported\b|\bclean preview\b|\bhundreds of questions\b|\bfolder\b|\breward/],
+    ['start-here', /\bsave didn'?t work\b|\balready imported\b|\bfolder\b|\bclean preview\b/],
     ['crypto-audit-packet', /\bdraft output required\b|\bnot ready\b/],
     ['download', /\bsmartscreen\b|\berr blocked by client\b/]
   ];

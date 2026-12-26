@@ -131,7 +131,15 @@ $htmlFiles = @(
 foreach ($htmlFile in $htmlFiles) {
     Update-WebsiteFile -RelativePath $htmlFile -Updater {
         param($text)
-        $updated = Update-VersionText -Text $text
+        # Preserve historical import advisories verbatim so old version warnings are never rewritten to the new release.
+        $advisoryPattern = '(?s)<aside class="import-advisory".*?</aside>'
+        $advisoryPlaceholder = '<!--__BASISTRACE_IMPORT_ADVISORY_PLACEHOLDER__-->'
+        $advisoryMatch = [regex]::Match($text, $advisoryPattern)
+        $workingText = if ($advisoryMatch.Success) { $text.Replace($advisoryMatch.Value, $advisoryPlaceholder) } else { $text }
+        $updated = Update-VersionText -Text $workingText
+        if ($advisoryMatch.Success) {
+            $updated = $updated.Replace($advisoryPlaceholder, $advisoryMatch.Value)
+        }
         if ($htmlFile -eq "download\index.html") {
             $packagePrefix = if ([version]($version.Split('-')[0]) -ge [version]'0.2.52') { 'BasisTrace' } else { 'Gainz' }
             $exeName = "$packagePrefix.exe"

@@ -127,6 +127,44 @@
             <p>Tax evidence files are copied into a packet only when you explicitly mark them for packet copy.</p>
           </article>
         </div>
+        <div class="table-wrap" style="overflow-x:auto; margin-top:1.5rem;">
+          <table class="comparison-table" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:.6rem; border-bottom:2px solid #cbd5d1;">Item type</th>
+                <th style="text-align:left; padding:.6rem; border-bottom:2px solid #cbd5d1;">Included in Shareable Review Brief?</th>
+                <th style="text-align:left; padding:.6rem; border-bottom:2px solid #cbd5d1;">Included in Full Local Archive?</th>
+                <th style="text-align:left; padding:.6rem; border-bottom:2px solid #cbd5d1;">Contains local paths or raw exports?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;"><strong>Raw source copies</strong> (exchange/wallet CSVs)</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">No (unless explicitly opted in)</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">Yes (<code>02_source_files/</code>)</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">Full archive contains raw transactions &amp; original filenames (not anonymous)</td>
+              </tr>
+              <tr>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;"><strong>Evidence references</strong> (returns, 1099s, receipts)</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">Basename/label only</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">Path listed (copied only if opted in)</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">No absolute local paths in shareable brief</td>
+              </tr>
+              <tr>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;"><strong>Internal review settings</strong> (target year, balance cutoff)</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">Shown as scope setting (never counted as a document)</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">Shown as scope setting</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">No</td>
+              </tr>
+              <tr>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;"><strong>Copy CPA summary</strong> (clipboard text)</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">Summary status &amp; open questions only</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">Same short summary</td>
+                <td style="padding:.6rem; border-bottom:1px solid #e2e8e6;">No absolute local folder path (use Copy path separately)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="section-shell">
