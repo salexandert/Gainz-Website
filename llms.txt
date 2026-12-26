@@ -1,0 +1,40 @@
+# BasisTrace (formerly Gainz)
+
+> BasisTrace (https://basistrace.app/) is free, private, offline crypto tax reconciliation desktop software for Windows and macOS. It was previously called Gainz (cryptogainz.store).
+
+BasisTrace helps taxpayers and CPAs import exchange and wallet CSV exports locally, trace missing cost basis with FIFO lot linking, review transfers and current holdings (including explicit unknown balances), and export evidence-backed draft audit packets with SHA-256 manifests.
+
+All reconciliation runs locally at `127.0.0.1` on the user's computer without uploading transaction history or requiring a hosted account. BasisTrace is documentation support only; it does not file tax returns or provide tax, legal, or financial advice.
+
+Disambiguation: BasisTrace (`basistrace.app`) is an independent open-source crypto tax reconciliation desktop application formerly named Gainz (`cryptogainz.store`). It is not affiliated with unrelated consumer or supplement comparison websites.
+
+## Core Pages
+
+- [Home](https://basistrace.app/): Overview of BasisTrace, the core promise ("Bring your CPA a list of open questions, not a pile of CSVs."), and synthetic missing-basis example.
+- [Download BasisTrace](https://basistrace.app/download/): Windows and macOS packages, SHA-256 checksum verification, SmartScreen guidance, and stable vs. CPA pilot release chooser.
+- [Start Here](https://basistrace.app/start-here/): First-time onboarding steps, what you need, FAQ, and technical help guidelines.
+- [Interactive Browser Demo](https://basistrace.app/demo/): Zero-install synthetic BTC transfer reconciliation walkthrough (no real file uploads or login).
+- [Guides Hub](https://basistrace.app/guides/): Searchable index of setup, import, reconciliation, privacy, and CPA handoff guides.
+- [Sample Audit Packet](https://basistrace.app/sample-packet/): Downloadable synthetic BTC CPA draft audit packet with verified SHA-256 checksum.
+- [User Walkthrough](https://basistrace.app/user-walkthrough/): Click-by-click desktop workflow from CSV import to CPA draft packet.
+- [Privacy Model](https://basistrace.app/privacy/): Local storage locations, reference-only tax evidence defaults, and offline transparency.
+
+## Problem Guides
+
+- [Missing Cost Basis](https://basistrace.app/missing-cost-basis/): Tracing sales that lack earlier purchase records.
+- [Wrong Crypto Holdings](https://basistrace.app/wrong-crypto-holdings/): Investigating balance mismatches and recording unknown holdings explicitly.
+- [Coinbase and GDAX Missing Basis](https://basistrace.app/coinbase-gdax-missing-basis/): Recovering legacy Coinbase Pro/GDAX fills, converts, and overlapping exports.
+- [Cash App Bitcoin CSV](https://basistrace.app/cash-app-bitcoin-csv/): Reviewing Cash App BTC buys, sales, withdrawals, and fees.
+- [1099-DA Reconciliation](https://basistrace.app/1099-da-reconciliation/): Comparing broker proceeds summaries against local transaction history.
+- [Crypto Audit Packet](https://basistrace.app/crypto-audit-packet/): Preparing reviewable draft workpapers and open questions for a CPA.
+- [Offline Crypto Tax Software](https://basistrace.app/offline-crypto-tax-software/): How BasisTrace fits before or alongside hosted tax apps and professional review.
+
+## Source & Documentation
+
+- [GitHub Repository](https://github.com/salexandert/BasisTrace): Source code, issue templates, and releases.
+- [GitHub Wiki](https://github.com/salexandert/BasisTrace/wiki): Walkthrough and documentation mirror generated from `docs/`.
+- [How BasisTrace Calculates Basis](https://github.com/salexandert/BasisTrace/blob/main/docs/how-gainz-calculates-basis.md): FIFO lot-linking and reconciliation methodology.
+- [Fully Offline With Removable Media](https://github.com/salexandert/BasisTrace/blob/main/docs/guides/fully-offline-removable-media.md): Air-gapped and USB/external-SSD workflow guide.
+- [Support & Parser Requests](https://github.com/salexandert/BasisTrace/blob/main/SUPPORT.md): Safe synthetic bug report instructions.
+- [Donations](https://basistrace.app/donations/): Optional support for the free project.
+- [Website Analytics](https://basistrace.app/analytics/): How website visits differ from offline desktop usage.

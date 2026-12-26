@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BasisTrace.app | Private offline crypto tax reconciliation</title>
-    <meta name="description" content="BasisTrace is a free private offline desktop app for crypto CSV reconciliation, holdings review, missing basis work, tax evidence inventory, and CPA-ready draft audit packets.">
+    <meta name="description" content="BasisTrace (formerly Gainz) is a free private offline desktop app for crypto CSV reconciliation, holdings review, missing cost basis tracing, tax evidence inventory, and CPA-ready draft audit packets.">
     <link rel="canonical" href="https://basistrace.app/">
     <meta property="og:title" content="BasisTrace.app | Private offline crypto tax reconciliation">
     <meta property="og:description" content="A free desktop app for reconciling crypto records and preparing CPA-ready draft audit packets without uploading transaction history.">
@@ -12,36 +12,81 @@
     <meta property="og:url" content="https://basistrace.app/">
     <meta property="og:site_name" content="BasisTrace.app">
     <meta property="og:image" content="https://basistrace.app/assets/screenshots/gainz-holdings-accounting.jpg">
+    <meta property="og:image:alt" content="BasisTrace preview showing a synthetic missing cost basis gap review">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="BasisTrace.app | Private offline crypto tax reconciliation">
     <meta name="twitter:description" content="Import CSVs, review missing basis and holdings gaps, scan tax evidence by reference, and generate CPA-ready draft audit packets without uploading transaction history.">
+    <meta name="twitter:image" content="https://basistrace.app/assets/screenshots/gainz-holdings-accounting.jpg">
     <link rel="icon" href="/assets/gainz_logo.png">
     <link rel="stylesheet" href="/styles.css">
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "BasisTrace",
-        "alternateName": "BasisTrace.app",
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://basistrace.app/#publisher",
-          "name": "BasisTrace.app",
-          "url": "https://basistrace.app/",
-          "logo": "https://basistrace.app/assets/gainz_logo.png"
-        },
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Windows, macOS",
-        "softwareVersion": "0.2.51",
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": "https://basistrace.app/#software",
+      "name": "BasisTrace",
+      "alternateName": [
+        "BasisTrace.app",
+        "Gainz",
+        "Crypto Gainz"
+      ],
+      "sameAs": [
+        "https://github.com/salexandert/BasisTrace",
+        "https://github.com/salexandert/BasisTrace/wiki"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://basistrace.app/#publisher",
+        "name": "BasisTrace.app",
+        "alternateName": [
+          "BasisTrace",
+          "Gainz"
+        ],
         "url": "https://basistrace.app/",
-        "downloadUrl": "https://github.com/salexandert/BasisTrace/releases/latest/download/Gainz-Windows.zip",
-        "description": "Private offline crypto tax reconciliation software for dashboard-guided holdings review, basis links, tax evidence inventory, report exports, and CPA-ready draft audit packet preparation.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "logo": "https://basistrace.app/assets/gainz_logo.png",
+        "sameAs": [
+          "https://github.com/salexandert/BasisTrace"
+        ]
+      },
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Windows, macOS",
+      "softwareVersion": "0.2.51",
+      "isAccessibleForFree": true,
+      "url": "https://basistrace.app/",
+      "downloadUrl": "https://github.com/salexandert/BasisTrace/releases/latest/download/Gainz-Windows.zip",
+      "softwareHelp": "https://basistrace.app/guides/",
+      "screenshot": "https://basistrace.app/assets/screenshots/gainz-gap.jpg",
+      "license": "https://github.com/salexandert/BasisTrace/blob/main/LICENSE",
+      "featureList": [
+        "Offline crypto CSV import for Coinbase, GDAX, Cash App, and Ledger",
+        "Missing cost basis and FIFO lot tracing",
+        "Custody and transfer review",
+        "Current holdings reconciliation with explicit unknown balances",
+        "CPA-ready draft audit packets with SHA-256 manifests"
+      ],
+      "description": "Private offline crypto tax reconciliation software (formerly Gainz) for dashboard-guided holdings review, basis links, tax evidence inventory, report exports, and CPA-ready draft audit packet preparation.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://basistrace.app/#website",
+      "name": "BasisTrace.app",
+      "alternateName": [
+        "BasisTrace",
+        "BasisTrace (formerly Gainz)"
+      ],
+      "url": "https://basistrace.app/",
+      "publisher": {
+        "@id": "https://basistrace.app/#publisher"
+      }
+    }
     </script>
   </head>
   <body>

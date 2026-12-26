@@ -14,6 +14,26 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/gainz"
+  to = "https://basistrace.app/"
+  status = 301
+
+[[redirects]]
+  from = "/gainz/*"
+  to = "https://basistrace.app/"
+  status = 301
+
+[[redirects]]
+  from = "/how-gainz-calculates-basis"
+  to = "https://github.com/salexandert/BasisTrace/blob/main/docs/how-gainz-calculates-basis.md"
+  status = 301
+
+[[redirects]]
+  from = "/how-gainz-calculates-basis/"
+  to = "https://github.com/salexandert/BasisTrace/blob/main/docs/how-gainz-calculates-basis.md"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

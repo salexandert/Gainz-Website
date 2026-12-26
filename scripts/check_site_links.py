@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,8 +31,9 @@ class Page(HTMLParser):
             self.capture = 'schema'
         elif tag == 'link' and attributes.get('rel') == 'canonical':
             self.meta['canonical'] = attributes.get('href')
-        elif tag == 'meta' and 'property' in attributes:
-            self.meta[attributes['property']] = attributes.get('content')
+        elif tag == 'meta' and ('property' in attributes or 'name' in attributes):
+            key = attributes.get('property') or attributes.get('name')
+            self.meta[key] = attributes.get('content')
         for key, value in attrs:
             if key == 'id':
                 self.ids.add(value)
@@ -62,14 +64,39 @@ def main():
     for page in pages.values():
         canonical = SITE + page.path.removesuffix('index.html')
         expected = {'canonical': canonical, 'og:url': canonical,
-                    'og:title': page.title, 'og:site_name': 'BasisTrace.app'}
+                    'og:title': page.title, 'og:site_name': 'BasisTrace.app',
+                    'twitter:title': page.title, 'twitter:image': page.meta.get('og:image')}
         for key, value in expected.items():
             if page.meta.get(key) != value:
                 errors.append(f'{page.path}: expected {key} = {value}')
+        for req_meta in ('og:description', 'og:image:alt', 'twitter:card', 'twitter:description', 'description'):
+            if not page.meta.get(req_meta):
+                errors.append(f'{page.path}: missing {req_meta}')
         image = urlsplit(page.meta.get('og:image', ''))
-        if (not page.meta.get('og:description') or 'BasisTrace.app' not in page.title
+        if ('BasisTrace.app' not in page.title
                 or image.path not in files or SITE != f'{image.scheme}://{image.netloc}'):
             errors.append(f'{page.path}: check title, social description and image')
+        if not page.schema:
+            errors.append(f'{page.path}: missing JSON-LD structured data')
+        def _check_schema_urls(node):
+            if isinstance(node, dict):
+                for key, value in node.items():
+                    if key in ('url', 'sameAs', '@id', 'item') and value:
+                        text = json.dumps(value).lower()
+                        if 'basistrace.com' in text:
+                            errors.append(f'{page.path}: JSON-LD {key} must not reference basistrace.com')
+                        if 'cryptogainz.store' in text:
+                            errors.append(f'{page.path}: JSON-LD {key} must not reference cryptogainz.store')
+                    else:
+                        _check_schema_urls(value)
+            elif isinstance(node, list):
+                for item in node:
+                    _check_schema_urls(item)
+
+        for block in page.schema:
+            if 'basistrace.com' in json.dumps(block).lower():
+                errors.append(f'{page.path}: JSON-LD must not reference basistrace.com')
+            _check_schema_urls(block)
         if page.path == '/index.html' and not any(
                 item.get('@type') == 'SoftwareApplication' and item.get('url') == canonical
                 and item.get('publisher', {}).get('@type') == 'Organization'
@@ -82,9 +109,21 @@ def main():
             if path not in files or (url.fragment and path in pages
                                      and unquote(url.fragment) not in pages[path].ids):
                 errors.append(f'{page.path}:{line}: missing {url.geturl()}')
+    sitemap_path = ROOT / 'sitemap.xml'
+    if not sitemap_path.is_file():
+        errors.append('Missing sitemap.xml')
+    else:
+        tree = ElementTree.fromstring(sitemap_path.read_text(encoding='utf-8'))
+        sitemap_urls = {el.text.strip() for el in tree.findall('{*}url/{*}loc') if el.text}
+        expected_urls = {SITE + p.path.removesuffix('index.html') for p in pages.values()}
+        if sitemap_urls != expected_urls:
+            errors.append(f'sitemap.xml mismatch: missing={sorted(expected_urls - sitemap_urls)} extra={sorted(sitemap_urls - expected_urls)}')
+    llms_path = ROOT / 'llms.txt'
+    if not llms_path.is_file() or f'{SITE}/' not in llms_path.read_text(encoding='utf-8'):
+        errors.append('Missing or invalid llms.txt')
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'Checked {sum(len(p.links) for p in pages.values())} local links across {len(pages)} pages.')
+    print(f'Checked {sum(len(p.links) for p in pages.values())} local links across {len(pages)} pages (SEO, JSON-LD, sitemap, llms.txt OK).')
 
 
 if __name__ == '__main__':
