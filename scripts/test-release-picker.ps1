@@ -12,6 +12,20 @@ try {
     $pilotPattern = '(?s)<label id="pilot-label".*?</label>|<section class="release-options pilot".*?</section>'
     $pilot = [regex]::Matches($original, $pilotPattern)
     if ($pilot.Count -ne 2) { throw "Missing pilot label or release panel" }
+    $currentStable = [regex]::Match($original, '<label id="stable-label"[^>]*>Stable\s+([^<]+)</label>').Groups[1].Value.Trim()
+    if (-not $currentStable) { throw "Missing current stable version label" }
+    # Same-version sync must preserve verified inline SHA-256 digests.
+    Set-Content "$fixture/app/VERSION" -Value $currentStable -Encoding ascii
+    Set-Content "$fixture/app/docs/assets/screenshots/demo.png" -Value $currentStable -Encoding ascii
+    Set-Content "$fixture/app/docs/assets/screenshots/demo.jpg" -Value $currentStable -Encoding ascii
+    & "$fixture/scripts/sync-from-app.ps1" -AppRepoPath "$fixture/app"
+    $samePage = Get-Content "$fixture/download/index.html" -Raw
+    $sameStable = [regex]::Match($samePage, '(?s)<section class="release-options stable".*?</section>').Value
+    foreach ($digest in 'd33e01069653eb1675f6d810ec114cef5d8b9e20b504a91875773ffcddc17368', '286e4a39a4d627c57758a895344dafaa89d1d454658f2b58c30467cd363b9c32') {
+        if (-not $sameStable.Contains($digest)) {
+            throw "Same-version sync must preserve inline SHA-256 digest $digest for $currentStable"
+        }
+    }
     foreach ($version in '9.8.7', '9.8.8') {
         Set-Content "$fixture/app/VERSION" -Value $version -Encoding ascii
         foreach ($extension in 'png','jpg') {
@@ -22,6 +36,10 @@ try {
             if ((Get-Content "$fixture/assets/screenshots/demo.$extension") -ne $version) {
                 throw "Screenshot sync skipped $extension for $version"
             }
+        }
+        $homePage = Get-Content "$fixture/index.html" -Raw
+        if (-not $homePage.Contains('"downloadUrl": "https://github.com/salexandert/BasisTrace/releases/latest/download/BasisTrace-Windows.zip"')) {
+            throw "index.html downloadUrl must point to BasisTrace-Windows.zip for $version"
         }
         $page = Get-Content "$fixture/download/index.html" -Raw
         if (($pilot.Value -join '') -cne ([regex]::Matches($page, $pilotPattern).Value -join '')) {
@@ -43,7 +61,9 @@ try {
             throw "Stable section must use BasisTrace.exe and BasisTrace.app for $version"
         }
         if ($stableSection.Contains('56754f492cbbc3a43f2e83840120911e11ab009eceb0353ba2f0a0d31491b061') -or
-            $stableSection.Contains('6ca8013c5cb1bea36529f7c4ee57f296c79e242ebdc0a486832a7a30860edbce')) {
+            $stableSection.Contains('6ca8013c5cb1bea36529f7c4ee57f296c79e242ebdc0a486832a7a30860edbce') -or
+            $stableSection.Contains('d33e01069653eb1675f6d810ec114cef5d8b9e20b504a91875773ffcddc17368') -or
+            $stableSection.Contains('286e4a39a4d627c57758a895344dafaa89d1d454658f2b58c30467cd363b9c32')) {
             throw "Stable section must clear stale inline SHA-256 digest for $version"
         }
         if (!$page.Contains("Stable $version") -or !$page.Contains("/blob/v$version/docs/user-walkthrough.md")) {

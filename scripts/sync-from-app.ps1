@@ -140,10 +140,19 @@ foreach ($htmlFile in $htmlFiles) {
         if ($advisoryMatch.Success) {
             $updated = $updated.Replace($advisoryPlaceholder, $advisoryMatch.Value)
         }
+        if ($htmlFile -eq "index.html") {
+            $packagePrefix = if ([version]($version.Split('-')[0]) -ge [version]'0.2.52') { 'BasisTrace' } else { 'Gainz' }
+            $updated = [regex]::Replace($updated, '("downloadUrl":\s*"https://github\.com/salexandert/BasisTrace/releases/latest/download/)(?:Gainz|BasisTrace)(-Windows\.zip")', {
+                param($match)
+                $match.Groups[1].Value + $packagePrefix + $match.Groups[2].Value
+            })
+        }
         if ($htmlFile -eq "download\index.html") {
             $packagePrefix = if ([version]($version.Split('-')[0]) -ge [version]'0.2.52') { 'BasisTrace' } else { 'Gainz' }
             $exeName = "$packagePrefix.exe"
             $appName = "$packagePrefix.app"
+            $existingStableMatch = [regex]::Match($updated, '<label id="stable-label"[^>]*>Stable\s+([^<]+)</label>')
+            $stableVersionChanged = (-not $existingStableMatch.Success) -or ($existingStableMatch.Groups[1].Value.Trim() -ne $version)
             # Keep metadata description in sync with the new stable version.
             $updated = [regex]::Replace($updated, '(Compare stable\s+)\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', {
                 param($match)
@@ -160,8 +169,10 @@ foreach ($htmlFile in $htmlFiles) {
                 })
                 $section = [regex]::Replace($section, '<code>(?:Gainz|BasisTrace)\.exe</code>', "<code>$exeName</code>")
                 $section = [regex]::Replace($section, '<code>(?:Gainz|BasisTrace)\.app</code>', "<code>$appName</code>")
-                # Remove any stale inline SHA-256 digest when stable version changes; the .sha256 link remains authoritative.
-                $section = [regex]::Replace($section, '\r?\n[ \t]*<p class="sha256-digest">.*?</p>', '')
+                if ($stableVersionChanged) {
+                    # Remove any stale inline SHA-256 digest when stable version changes; the .sha256 link remains authoritative.
+                    $section = [regex]::Replace($section, '\r?\n[ \t]*<p class="sha256-digest">.*?</p>', '')
+                }
                 $section
             })
             $updated = $updated -replace 'BasisTrace/blob/v[\d.]+/docs/user-walkthrough.md', "BasisTrace/blob/v$version/docs/user-walkthrough.md"
