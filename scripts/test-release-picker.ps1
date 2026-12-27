@@ -21,7 +21,7 @@ try {
     & "$fixture/scripts/sync-from-app.ps1" -AppRepoPath "$fixture/app"
     $samePage = Get-Content "$fixture/download/index.html" -Raw
     $sameStable = [regex]::Match($samePage, '(?s)<section class="release-options stable".*?</section>').Value
-    foreach ($digest in '6b05d682d654eb78f0670cfc208cbbf9f83a144febf9d2ec4c33864694af722c', '9e9c85d6ae4390cde74c71dcd47a2346d4bd9a3778f4a05204dc76d1417a71cb') {
+    foreach ($digest in '19db7d262831d41a8da710b805c87758d30ad7bd00d4d138905acc4334576df6', '855ffa1fd9a6748659d0a9a3f4fe42b27275bbc8b8f3806639905493bd0b958f') {
         if (-not $sameStable.Contains($digest)) {
             throw "Same-version sync must preserve inline SHA-256 digest $digest for $currentStable"
         }
@@ -65,7 +65,9 @@ try {
             $stableSection.Contains('d33e01069653eb1675f6d810ec114cef5d8b9e20b504a91875773ffcddc17368') -or
             $stableSection.Contains('286e4a39a4d627c57758a895344dafaa89d1d454658f2b58c30467cd363b9c32') -or
             $stableSection.Contains('6b05d682d654eb78f0670cfc208cbbf9f83a144febf9d2ec4c33864694af722c') -or
-            $stableSection.Contains('9e9c85d6ae4390cde74c71dcd47a2346d4bd9a3778f4a05204dc76d1417a71cb')) {
+            $stableSection.Contains('9e9c85d6ae4390cde74c71dcd47a2346d4bd9a3778f4a05204dc76d1417a71cb') -or
+            $stableSection.Contains('19db7d262831d41a8da710b805c87758d30ad7bd00d4d138905acc4334576df6') -or
+            $stableSection.Contains('855ffa1fd9a6748659d0a9a3f4fe42b27275bbc8b8f3806639905493bd0b958f')) {
             throw "Stable section must clear stale inline SHA-256 digest for $version"
         }
         if (!$page.Contains("Stable $version") -or !$page.Contains("/blob/v$version/docs/user-walkthrough.md")) {
