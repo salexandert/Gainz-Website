@@ -110,7 +110,7 @@
           </div>
           <p role="status" id="guide-count"></p>
           <div id="guide-empty" hidden>
-            <p><strong>No exact match found.</strong> Search stays in this browser tab — try a simpler phrase such as <em>Ledger</em>, <em>Coinbase sends</em>, <em>folder</em>, <em>reward</em>, <em>unknown holdings</em>, or <em>unknown date</em>.</p>
+            <p><strong>No exact match found.</strong> Search stays in this browser tab — try a simpler phrase such as <em>taxes paid</em>, <em>IRS transcript</em>, <em>when do I need a CPA</em>, <em>Ledger</em>, <em>Coinbase sends</em>, or <em>unknown holdings</em>.</p>
             <p>Or jump to <a href="/start-here/">Start Here</a>, <a href="/start-here/#get-help">get technical help</a>, or read the <a href="https://github.com/salexandert/BasisTrace/blob/main/SUPPORT.md">offline support guide<span aria-hidden="true"> ↗</span><span class="sr-only"> (external)</span></a>.</p>
           </div>
         </div>
@@ -181,6 +181,30 @@
         <article id="1099-da-reconciliation" data-topics="CPA handoff" data-keywords="1099da form 8949">
           <h3>1099-DA reconciliation</h3>
           <div><a href="/1099-da-reconciliation/">Compare broker proceeds with transaction history</a> <small>Overview · ~2 min</small></div>
+        </article>
+        <article id="check-taxes-paid" data-topics="CPA handoff Setup" data-keywords="did i pay the right tax taxes paid match my return schedule d form 1040 w2 ordinary income brackets withholding credits state returns prior return">
+          <h3>How to check if taxes you paid match your crypto history</h3>
+          <div>Compare BasisTrace's calculated crypto proceeds, cost basis, and capital gain/loss against your filed Schedule D and Form 8949 &mdash; not against your Form 1040 total tax paid. Total tax paid on Form 1040 also depends on W-2 and ordinary income, tax brackets, withholding, credits, and state returns. For example, a synthetic 0.10 BTC sale with $7,200.00 proceeds and $6,000.00 cost basis produces a $1,200.00 capital gain on Schedule D, while actual tax owed depends on the rest of your return.
+          <br><strong>Expected:</strong> Your imported crypto totals line up with the crypto portion of Schedule D and Form 8949, and any payment records are tracked separately in Tax Evidence.
+          <br>If your filed numbers differ or you are unsure whether the return was paid in full, check your IRS account transcript and share the draft packet with a CPA rather than guessing whether you overpaid or underpaid.</div>
+        </article>
+        <article id="prior-filing-disagreement" data-topics="CPA handoff Coinbase Cash App" data-keywords="why basistrace disagree prior filing match my return taxes paid fifo lot queue drift unclassified sends universal per wallet pooling hifo lifo specific id non crypto schedule d whole dollar rounding">
+          <h3>Why BasisTrace can disagree with a prior filing</h3>
+          <div>A difference between BasisTrace and a prior return does not automatically mean your return was wrong. Common causes include FIFO lot-queue drift from unclassified sends (for example, an unclassified 0.20 ETH or BTC withdrawal shifting earlier lots onto a later sale), universal vs. per-wallet pooling differences, prior-year HIFO, LIFO, or Specific ID elections, non-crypto stock or fund sales combined on Schedule D, and whole-dollar IRS rounding.
+          <br><strong>Expected:</strong> You can identify which methodological or missing-file factor explains the gap between calculated totals and filed Schedule D figures.
+          <br>If the difference remains after importing all exchanges and wallets and reviewing open transfers, document the prior filing method in Tax Evidence and bring both numbers to your CPA before amending anything.</div>
+        </article>
+        <article id="when-do-i-need-a-cpa" data-topics="CPA handoff Setup" data-keywords="when do i need a cpa looks good looks consistent so far still have a cpa verify clean match open questions missing cost basis discrepancy unverified transfers unverified balances">
+          <h3>When you need a CPA vs. when things look consistent</h3>
+          <div>Bring a CPA into the review whenever any of four issues remain: (1) missing cost basis or acquisition history, (2) a potential filing or payment discrepancy against prior returns, (3) unverified transfers or ambiguous taxable events, or (4) unverified or mismatched current holdings balances. When imported history, verified balances, and filed totals match with $0.00 difference, the outcome is &ldquo;Looks consistent so far &mdash; still have a CPA verify.&rdquo; <a href="/demo/#consistent">Preview the synthetic clean match</a>.
+          <br><strong>Expected:</strong> You finish with either a focused list of open CPA questions or a clean-match summary that still flags professional verification.
+          <br>If everything looks good on screen, still have a qualified CPA verify before relying on it &mdash; mistakes, unimported accounts, or tax-rule nuances are always possible.</div>
+        </article>
+        <article id="irs-transcript-1099-da" data-topics="CPA handoff Privacy" data-keywords="irs transcript record of account wage and income transcript form 1099 da 1099da noncovered proceeds missing basis filed gain proof of tax paid taxes paid match my return did i pay the right tax">
+          <h3>Reading IRS Record of Account &amp; Wage and Income transcripts (and Form 1099-DA)</h3>
+          <div>Use an IRS Record of Account transcript to verify both filed return lines and actual payment or refund entries, and use a Wage and Income transcript to check broker-reported forms including Form 1099-DA. On Form 1099-DA, noncovered digital assets may report gross proceeds without cost basis &mdash; missing basis on the broker form means you must substantiate acquisition cost from your own records, not accept $0 basis. A filed Schedule D gain summary is not proof of tax paid; confirm payments on the account transcript separately. <a href="/1099-da-reconciliation/">See 1099-DA reconciliation</a>.
+          <br><strong>Expected:</strong> You keep transcript findings and payment records separate from calculated ledger totals and note any noncovered proceeds that need basis support.
+          <br>If a broker 1099-DA proceeds total disagrees with your CSVs or payment history is missing on your transcript, keep the transcript local (reference-only by default) and review the gap with your CPA.</div>
         </article>
         <article id="crypto-audit-packet" data-topics="CPA handoff" data-keywords="readiness review not ready draft output required">
           <h3>Draft audit packet</h3>

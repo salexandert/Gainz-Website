@@ -15,7 +15,11 @@
     ['coinbase-gdax-missing-basis', /\bcoinbase sends?\b|\bledger(?:\s+live)?\b|\balready imported\b|\bclean preview\b|\bhundreds of questions\b|\bfolder\b|\breward/],
     ['start-here', /\bsave didn'?t work\b|\balready imported\b|\bfolder\b|\bclean preview\b/],
     ['crypto-audit-packet', /\bdraft output required\b|\bnot ready\b/],
-    ['download', /\bsmartscreen\b|\berr blocked by client\b/]
+    ['download', /\bsmartscreen\b|\berr blocked by client\b/],
+    ['check-taxes-paid', /\bdid i pay the right tax\b|\btaxes paid\b|\bmatch my return\b/],
+    ['prior-filing-disagreement', /\bdisagree\b|\blot queue\b|\bper wallet\b|\bwhole dollar\b/],
+    ['when-do-i-need-a-cpa', /\bwhen do i need a cpa\b|\blooks good\b|\blooks consistent\b/],
+    ['irs-transcript-1099-da', /\birs transcript\b|\brecord of account\b|\bwage and income\b|\bnoncovered\b/]
   ];
   function filter() {
     const query = normalize(search.value);

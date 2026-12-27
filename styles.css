@@ -411,6 +411,80 @@ nav a:focus {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.outcome-card {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.outcome-card-consistent {
+  border-left-color: var(--accent);
+  background: #f4faf7;
+}
+
+.outcome-card-cpa {
+  border-left-color: var(--gold);
+  background: #fffaf0;
+}
+
+.outcome-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.outcome-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.outcome-card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  display: grid;
+  gap: .35rem;
+}
+
+.outcome-kicker {
+  font-size: .75rem;
+  font-weight: 850;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.outcome-card-cpa .outcome-kicker {
+  color: #82540b;
+}
+
+.outcome-caveat {
+  font-size: .92rem;
+  padding: .65rem .8rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .75);
+  border: 1px solid var(--line);
+}
+
+.outcome-links {
+  margin-top: auto;
+  padding-top: .25rem;
+  font-weight: 700;
+}
+
 .workflow-grid article,
 .support-download article {
   padding: 1.2rem;
@@ -863,6 +937,7 @@ pre {
   .workflow-grid,
   .docs-grid,
   .fit-grid,
+  .outcomes-grid,
   .download-grid,
   .mini-proof-grid,
   .start-steps,

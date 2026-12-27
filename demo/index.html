@@ -70,7 +70,8 @@
   <main id="main" class="demo-case">
     <p class="eyebrow">Fictional wallet transfer + partial sale walkthrough &mdash; Alex</p>
     <h1 id="demo-title">See what your records explain and what stays open.</h1>
-    <p class="demo-subtitle">No uploads or sign-in. This interactive example uses invented records for a fictional person (Alex) to show how BasisTrace separates what is resolved from what still needs your CPA.</p>
+    <p class="demo-subtitle">No uploads or sign-in. This interactive example uses invented records to show both BasisTrace outcomes: when open items explain why you need a CPA, and when records look consistent so far.</p>
+    <p class="demo-jump-note">Want to preview a clean filing check first? <a href="#consistent">Jump to the synthetic $0.00-difference 2024 BTC match</a> (&ldquo;Looks consistent so far &mdash; still have a CPA verify.&rdquo;).</p>
 
     <nav class="step-strip" aria-label="Walkthrough steps">
       <a href="#withdrawal" data-step="0"><span>Step 1</span><strong>Unmatched withdrawal</strong></a>
@@ -117,7 +118,19 @@
     <section id="packet">
       <h2 tabindex="-1">Step 3: Draft 2024 CPA packet — what changed and what remains</h2>
 
+      <nav class="outcome-switch" aria-label="Compare Step 3 outcomes">
+        <a href="#confirmed" data-outcome="confirmed"><span>CPA-needed outcome</span><strong>1 open question (transfer confirmed)</strong></a>
+        <a href="#unknown" data-outcome="unknown"><span>CPA-needed outcome</span><strong>2 open questions (ownership unsure)</strong></a>
+        <a href="#consistent" data-outcome="consistent"><span>Clean match outcome</span><strong>$0.00 difference (still verify)</strong></a>
+      </nav>
+
       <div id="confirmed" class="outcome-group">
+        <div class="outcome-banner outcome-banner-cpa">
+          <div class="card-badge badge-open">CPA-needed outcome</div>
+          <h3>Here's why you need a CPA</h3>
+          <p>Even after confirming the May 4 own-account transfer, Alex still has missing cost basis on a 2024 sale. BasisTrace keeps the gap visible instead of assuming $0 basis.</p>
+        </div>
+
         <div class="scorecard" aria-label="Before and after summary">
           <div>
             <span class="score-label">Started with (Step 1)</span>
@@ -155,6 +168,12 @@
       </div>
 
       <div id="unknown" class="outcome-group">
+        <div class="outcome-banner outcome-banner-cpa">
+          <div class="card-badge badge-open">CPA-needed outcome</div>
+          <h3>Here's why you need a CPA</h3>
+          <p>Two unresolved items remain: an unverified 0.04 BTC transfer destination and missing cost basis on a 0.01 BTC sale. Both stay flagged with exact source rows for CPA review.</p>
+        </div>
+
         <div class="scorecard" aria-label="Before and after summary">
           <div>
             <span class="score-label">Started with (Step 1)</span>
@@ -192,6 +211,54 @@
           <strong>Grouped statement request &middot; 2 open questions</strong>
           <p>&ldquo;Please provide the wallet statement showing who owned the receiving account and the earlier purchase statement for the coins sold. If either record is unavailable, let us know which one is missing.&rdquo;</p>
         </div>
+      </div>
+
+      <div id="consistent" class="outcome-group">
+        <div class="outcome-banner outcome-banner-consistent">
+          <div class="card-badge badge-resolved">Clean match &middot; $0.00 difference</div>
+          <h3>Looks consistent so far &mdash; still have a CPA verify.</h3>
+          <p><strong>Important caveat:</strong> A $0.00 match against imported files is never guaranteed accuracy or &ldquo;no review needed.&rdquo; Mistakes, unimported exchanges or wallets, non-crypto Schedule D items, or tax-rule nuances (such as cost-basis elections, rewards, or state rules) are always possible &mdash; still have a qualified CPA verify before relying on it.</p>
+        </div>
+
+        <div class="scorecard" aria-label="Clean match summary">
+          <div class="score-resolved">
+            <span class="score-label">Imported 2024 BTC activity</span>
+            <strong>1 buy + 1 sell</strong>
+            <small>0.10 BTC bought Mar 10, sold Nov 18</small>
+          </div>
+          <div class="score-resolved">
+            <span class="score-label">Ending balance check</span>
+            <strong>Verified 0 BTC</strong>
+            <small>Declared 0 BTC matches imported 0 BTC</small>
+          </div>
+          <div class="score-resolved">
+            <span class="score-label">Filed Schedule D check</span>
+            <strong>$0.00 difference</strong>
+            <small>Proceeds, basis &amp; gain match filed totals</small>
+          </div>
+        </div>
+
+        <p class="outcome-recap">
+          <strong>Alternate fictional scenario (Jordan, 2024 BTC):</strong> Unlike Alex's open-transfer case above, Jordan imported complete buy and sell records for a single exchange, declared a verified <code>0 BTC</code> ending balance, and entered the 2024 Schedule D / Form 8949 totals already filed.
+        </p>
+
+        <dl>
+          <dt>Buy &middot; Exchange A, row 4</dt>
+          <dd>Mar 10, 2024 &middot; <strong>Bought 0.10 BTC</strong> for <strong>$6,000.00</strong> total cost ($5,985.00 + $15.00 fee)</dd>
+          <dt>Sell &middot; Exchange A, row 9</dt>
+          <dd>Nov 18, 2024 &middot; <strong>Sold 0.10 BTC</strong> for <strong>$7,200.00</strong> net proceeds ($7,220.00 gross &minus; $20.00 fee)</dd>
+          <dt>Calculated 2024 gain</dt>
+          <dd><strong>$1,200.00</strong> short-term capital gain &middot; Verified ending balance: <strong>0 BTC</strong> (0 open questions)</dd>
+          <dt>Filed 2024 Schedule D</dt>
+          <dd>Proceeds <strong>$7,200.00</strong> &middot; Cost basis <strong>$6,000.00</strong> &middot; Net gain <strong>$1,200.00</strong> &middot; Difference: <strong>$0.00</strong></dd>
+        </dl>
+
+        <article class="packet-card packet-card-resolved">
+          <div class="card-badge badge-resolved">Consistent with imported records</div>
+          <h3>What this check does &mdash; and does not &mdash; confirm</h3>
+          <p><strong>What matches:</strong> Every disposed coin links to an imported acquisition lot, the verified <code>0 BTC</code> ending balance matches the imported ledger, and the calculated 2024 Schedule D totals match the filed figures by <strong>$0.00</strong>.</p>
+          <p><strong>Why a CPA should still verify:</strong> Matching Schedule D capital gains does not verify total Form 1040 tax paid (which also reflects W-2/ordinary income, brackets, withholding, credits, and state returns) and cannot detect an account or wallet you forgot to import. <a href="/guides/#check-taxes-paid">Read how to check taxes paid</a> or <a href="/guides/#when-do-i-need-a-cpa">when you need a CPA</a>.</p>
+        </article>
       </div>
 
       <p class="demo-footnote">This is a simulated 2024 summary, not a filing result or tax advice. The downloadable sample packet uses a separate partial-basis example.</p>
