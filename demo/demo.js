@@ -1,11 +1,17 @@
 const demo = document.querySelector(".demo-case");
 const stages = [...demo.querySelectorAll("section")];
 const stepLinks = [...demo.querySelectorAll(".step-strip a")];
+let activeOutcome = "unknown";
 
 function showCase() {
   const choice = location.hash.slice(1);
   const step = ["confirmed", "unknown", "packet"].includes(choice) ? 2 : choice === "compare" ? 1 : 0;
-  const activeOutcome = choice === "unknown" ? "unknown" : "confirmed";
+  if (choice === "unknown" || choice === "confirmed") {
+    activeOutcome = choice;
+  } else if (choice === "withdrawal") {
+    activeOutcome = "unknown";
+  }
+  stepLinks[2].setAttribute("href", "#" + activeOutcome);
 
   stages.forEach((section, index) => {
     section.hidden = index !== step;

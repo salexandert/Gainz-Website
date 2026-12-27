@@ -69,13 +69,13 @@
   </header>
   <main id="main" class="demo-case">
     <p class="eyebrow">Fictional wallet transfer + partial sale walkthrough &mdash; Alex</p>
-    <h1 id="demo-title">From 2 raw CSV questions to 1 clear CPA question</h1>
+    <h1 id="demo-title">See what your records explain and what stays open.</h1>
     <p class="demo-subtitle">No uploads or sign-in. This interactive example uses invented records for a fictional person (Alex) to show how BasisTrace separates what is resolved from what still needs your CPA.</p>
 
     <nav class="step-strip" aria-label="Walkthrough steps">
       <a href="#withdrawal" data-step="0"><span>Step 1</span><strong>Unmatched withdrawal</strong></a>
       <a href="#compare" data-step="1"><span>Step 2</span><strong>Compare wallet match</strong></a>
-      <a href="#confirmed" data-step="2"><span>Step 3</span><strong>Draft CPA packet</strong></a>
+      <a href="#unknown" data-step="2"><span>Step 3</span><strong>Draft CPA packet</strong></a>
     </nav>
     <div class="case-progress" aria-hidden="true"></div>
 
@@ -174,14 +174,13 @@
         </div>
 
         <p class="outcome-recap">
-          <strong>What just happened:</strong> You chose to leave ownership unconfirmed rather than guess. BasisTrace saves a retrieval task and puts both open questions clearly on page 1 of the draft CPA packet.
+          <strong>What stays open:</strong> Without confirmation of ownership or a purchase record, both questions stay in the draft. Alex can ask for both records at once.
         </p>
 
         <article class="packet-card packet-card-open">
           <div class="card-badge badge-open">Still open &middot; Question 1 of 2</div>
           <h3>Question A (open): Did Alex own the wallet that received 0.04 BTC on May 4?</h3>
           <p><strong>Destination unconfirmed:</strong> Cash App row 12 (<code>Sent 0.04 BTC</code>) and Wallet row 7 (<code>Received 0.04 BTC</code>) match two minutes apart, but ownership was not confirmed. Verify both account statements before classifying the withdrawal.</p>
-          <p><strong>Example CPA research request:</strong> <em>&ldquo;Please confirm whether the May 4, 2024 0.04 BTC wallet receipt belongs to the same taxpayer account as the Cash App withdrawal, or provide destination records. Nothing was assumed to be a sale or tax-free transfer.&rdquo;</em></p>
         </article>
 
         <article class="packet-card packet-card-open">
@@ -189,6 +188,10 @@
           <h3>Question B (open): What did Alex pay for the 0.01 BTC sold on June 8?</h3>
           <p><strong>Purchase cost unknown:</strong> Cash App row 19 shows <strong>$650 in proceeds</strong>, not the original purchase cost. Look for the original trade confirmation or earlier exchange statement. <strong>No $0 basis was assumed.</strong></p>
         </article>
+        <div class="evidence-callout">
+          <strong>Grouped statement request &middot; 2 open questions</strong>
+          <p>&ldquo;Please provide the wallet statement showing who owned the receiving account and the earlier purchase statement for the coins sold. If either record is unavailable, let us know which one is missing.&rdquo;</p>
+        </div>
       </div>
 
       <p class="demo-footnote">This is a simulated 2024 summary, not a filing result or tax advice. The downloadable sample packet uses a separate partial-basis example.</p>
